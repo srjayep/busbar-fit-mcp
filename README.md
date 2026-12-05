@@ -4,18 +4,31 @@ A local MVP for the engineering question: **Can the same busbar fit after a cust
 
 The project exposes a read-only MCP server, a command-line demo, synthetic fixtures, and tests. Codex is the AI host. The MCP server retrieves the inputs and runs the comparison. The calculation uses a simplified 2D cross-section and cannot validate a real rack or replace a Creo review.
 
-## Run on a Mac
+## Run the demo on a Mac
 
-Install Python 3.12+ using an approved distribution. From the extracted repository folder:
+Use Python 3.12 or newer. You also need GitHub CLI (`gh`) to clone this private repository. Install it with `brew install gh` if you use Homebrew. The Codex CLI is needed only for the MCP demo in step 3.
+
+### 1. Clone the private repository
+
+Open Terminal and sign in as `srjayep`. When prompted, choose **GitHub.com**, **HTTPS**, and **Login with a web browser**.
+
+```bash
+gh auth login
+gh repo clone srjayep/busbar-fit-mcp
+cd busbar-fit-mcp
+```
+
+If you already cloned the repository, open Terminal in your existing `busbar-fit-mcp` folder.
+
+### 2. Run the 5 mm example
 
 ```bash
 python3 demo.py
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest discover -s tests -v
 ```
 
-The first command uses only Python's standard library. The other commands install and test the official Python MCP SDK. No cloud services, engineering licenses, or AI API keys are needed for the local calculation or MCP test. Codex uses your existing Codex access.
+In the JSON output, look for `before.signed_edge_clearance_mm: 4.0` and `after.signed_edge_clearance_mm: -1.0`. The status changes from `fits_section` to `interference`. The negative number means the parts overlap by 1 mm in the simulated cross-section.
+
+The local calculation uses only Python's standard library. It runs without cloud services, AI API keys, or a Creo license.
 
 | Sample | Busbar | Change | Expected result |
 |---|---|---|---|
@@ -24,17 +37,19 @@ The first command uses only Python's standard library. The other commands instal
 
 Run the second case with `python3 demo.py CR-4173 BB-218`.
 
-## Connect to Codex
+### 3. Connect the MCP server to Codex
 
-From inside the project folder, with the Codex CLI installed:
+Run these commands from inside the project folder. They install the MCP dependency in a local virtual environment, run the tests, and register the server with Codex.
 
 ```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
 codex mcp add busbar-fit -- "$PWD/.venv/bin/python" "$PWD/fit_server.py"
 codex mcp list
-codex
 ```
 
-In that new Codex session, try:
+Confirm `busbar-fit` appears in the list, then start a new session with `codex` and enter:
 
 > Use the busbar-fit MCP tools. Look up change CR-4172, released part BB-218, and the fit workflow. Compare the previous and revised rack revisions and explain where the overlap appears. Cite the input revisions and label the result as a simulated 2D fit check.
 
@@ -46,15 +61,6 @@ In that new Codex session, try:
 | `compare_busbar_fit` | Signed edge clearance and status for both revisions |
 
 The comparison uses half the difference between slot height and mating edge height, minus the absolute centerline offset. A negative result indicates 2D overlap. A result below the minimum but at least zero indicates insufficient clearance. The model assumes a rigid busbar, a rectangular symmetric slot at the mating face, and no connector float, rotation, or insertion-path constraints.
-
-## Publish to GitHub
-
-The archive includes the initial Git commit. Extract it, open the extracted project folder, and sign in with GitHub CLI. The command below creates a **private** repository under your authenticated account and pushes the commit. Use a different name if that account already has this repository name.
-
-```bash
-gh auth login
-gh repo create busbar-fit-mcp --private --source=. --remote=origin --push
-```
 
 GitHub Actions is configured to run the tests on macOS and Ubuntu on push and pull requests.
 
