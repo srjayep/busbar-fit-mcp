@@ -41,6 +41,8 @@ Run the second case with `python3 demo.py CR-4173 BB-218`.
 
 Imagine looking straight at the connector opening. The opening is 10 mm high, and the copper edge that enters it is 2 mm high. The busbar stays centered at 0 mm for the whole demo. Only the slot moves.
 
+![Simulated cross-section showing 4 mm clearance before the move and 1 mm housing overlap after the connector slot moves up 5 mm](docs/images/busbar-fit-5mm.png)
+
 | Dimension or result | Original rack Rev B | Revised rack Rev C |
 |---|---:|---:|
 | Connector opening, bottom to top | −5 to +5 mm | 0 to +10 mm |
@@ -88,6 +90,44 @@ Codex uses the tool results to write the explanation. Both the CLI and MCP serve
 The comparison uses half the difference between slot height and mating edge height, minus the absolute centerline offset. A negative result indicates 2D overlap. A result below the minimum but at least zero indicates insufficient clearance. The model assumes a rigid busbar, a rectangular symmetric slot at the mating face, and no connector float, rotation, or insertion-path constraints.
 
 GitHub Actions is configured to run the tests on macOS and Ubuntu on push and pull requests.
+
+## How the Creo check and engineering sign-off would work
+
+The picture above shows the MVP's 2D calculation. In a production workflow, a licensed Creo worker would evaluate the actual 3D assembly and attach the evidence for an engineer to review.
+
+```mermaid
+flowchart TD
+    A["Codex agent retrieves revisions"] --> B{"Inputs and mounting references confirmed?"}
+    B -->|No| C["Engineer resolves missing or ambiguous inputs"]
+    C --> B
+    B -->|Yes| D["Creo compares both assemblies"]
+    D --> E{"Rule engine evaluates CAD evidence"}
+    E -->|Collision or below threshold| F["Flag fit issue"]
+    E -->|Evidence missing| G["Mark check incomplete"]
+    E -->|Required checks pass| H["Mark checks passed"]
+    F --> I["Agent drafts evidence brief"]
+    G --> I
+    H --> I
+    I --> J["Engineer reviews and records disposition"]
+```
+
+1. **Prepare the assemblies.** The agent retrieves the original rack Rev B, revised rack Rev C, and released busbar Rev D. A CAD engineer confirms the mating references and model configuration if the job cannot resolve them.
+2. **Check both racks in Creo.** Use the same busbar revision in both assemblies. Run [Global Interference](https://support.ptc.com/help/creo/creo_pma/r12/usascii/fundamentals/fundamentals/To_Display_Global_Interference_Information.html) to find overlapping components and [Global Clearance](https://support.ptc.com/help/creo/creo_pma/r12/usascii/fundamentals/fundamentals/To_Display_Global_Clearance_Information.html) to identify components within the specified clearance. Save the report and an image of the highlighted area. If installation movement matters, check the insertion path separately. A check at a single assembly position covers that position.
+3. **Apply the rules and prepare the brief.** The rule engine reads the CAD result and the approved clearance requirement. The AI summarizes the outcome and links the original evidence. If the CAD result is missing, the brief shows **Check incomplete**.
+4. **Review and decide.** The engineer verifies the exact revisions, mounting assumptions, and CAD evidence. They record whether to reuse the busbar, revise it, or request more checks. The agent keeps that disposition pending until the reviewer acts.
+
+### What the rules decide
+
+The MVP implements its rules directly in [fit.py](fit.py). In the proposed Creo workflow, the same decision pattern would use the 3D interference and clearance evidence and a requirement from the released engineering specification.
+
+| Evidence | Rule result | Next action |
+|---|---|---|
+| The 2D model reports negative clearance, or Creo reports overlap in the checked position | Interference | Show the location and affected part pair for review |
+| No overlap, but clearance is below the required minimum | Below clearance requirement | Flag the gap for engineering review |
+| The evidence satisfies the required checks | Checks passed | Send the evidence for engineering sign-off |
+| A required input or result is missing | Check incomplete | Identify the missing item and keep the disposition pending |
+
+The MVP uses a **0.5 mm sample threshold**. A real threshold comes from the released requirements. The Creo worker, production rules for missing evidence, and sign-off workflow are proposed integrations.
 
 ## Connect to real engineering systems later
 
