@@ -157,4 +157,6 @@ The MVP uses a **0.5 mm sample threshold**. A real threshold comes from the rele
 
 ## Connect to real engineering systems later
 
+For the full proposed deployment, see the [production infrastructure and AI agent architecture](docs/production-architecture.md). It covers Azure hosting, Blob Storage or Amazon S3, PostgreSQL, the Creo job queue, identity, monitoring, and engineer sign-off.
+
 Replace the synthetic lookup with a read-only PLM integration that preserves revision and project permissions. Replace the 2D comparison with jobs on an approved, licensed Creo worker. Keep the same change, part, and workflow identifiers in the MCP results, and attach the actual CAD report for engineering sign-off. The demo contains only synthetic data.
