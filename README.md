@@ -67,7 +67,9 @@ Run the second case with `python3 demo.py CR-4173 BB-218`.
 
 Imagine looking straight at the connector opening. The opening is 10 mm high, and the copper edge that enters it is 2 mm high. The busbar stays centered at 0 mm for the whole demo. Only the slot moves.
 
-![Simulated cross-section showing 4 mm clearance before the move and 1 mm housing overlap after the connector slot moves up 5 mm](docs/images/busbar-fit-5mm.png)
+![ORv3 busbar and connector product images alongside the simulated 5 mm shift and 1 mm overlap](docs/images/busbar-fit-5mm.png)
+
+The upper images show a [Molex ORv3 rack busbar assembly](https://www.molex.com/en-us/industries-applications/power-for-data-center) and a [TE ORv3 IT Gear Input Connector](https://www.opencompute.org/products/653/te-connectivity-it-gear-input-connector). The lower section uses the demo's synthetic dimensions. It assumes a 5 mm offset **across the mating opening**. Movement along a vertical rack rail is a different check. Actual fit and cross-vendor compatibility require the applicable part drawings and assembly model.
 
 | Dimension or result | Original rack Rev B | Revised rack Rev C |
 |---|---:|---:|
