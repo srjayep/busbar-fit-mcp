@@ -2,6 +2,8 @@
 
 This is a proposed production deployment for the same question as the Mac demo: **Can released busbar BB-218 still fit when the customer's rack changes?** The current repository runs Codex, a local MCP server, JSON fixtures, and a 2D fit calculation. The services below are a blueprint. No cloud resources are deployed by this repository.
 
+![Proposed busbar fit-review architecture showing the AI agent, MCP, Azure services, Creo worker, storage, rules, and engineering sign-off](images/production-ai-architecture.png)
+
 ## 1. AI agent and tool access
 
 ```mermaid
