@@ -4,6 +4,32 @@ A local MVP for the engineering question: **Can the same busbar fit after a cust
 
 The project exposes a read-only MCP server, a command-line demo, synthetic fixtures, and tests. Codex is the AI host. The MCP server retrieves the inputs and runs the comparison. The calculation uses a simplified 2D cross-section and cannot validate a real rack or replace a Creo review.
 
+## AI architecture
+
+```mermaid
+flowchart TD
+    engineer["Engineer"]
+    codex["Codex CLI · AI agent"]
+    mcp["Busbar MCP server · fit_server.py"]
+    terminal["Local CLI · demo.py"]
+    engine["2D fit and clearance rules · fit.py"]
+    fixtures["Sample revisions · fixtures/demo.json"]
+
+    engineer -->|"Ask about CR-4172"| codex
+    codex <-->|"Tool calls and results over stdio"| mcp
+    codex -->|"Explain the fit result"| engineer
+    engineer -->|"Run the demo"| terminal
+    mcp -->|"Run the comparison"| engine
+    terminal -->|"Run the same comparison"| engine
+    engine -->|"Read rack and busbar revisions"| fixtures
+```
+
+- **Codex is the AI agent.** It interprets the engineer's question, chooses which MCP tools to call, and explains the returned evidence.
+- **The MCP server exposes the tools.** It receives tool calls from Codex over standard input and output and returns revision data, workflow details, or the fit result.
+- **The fit engine calculates the result.** It compares the sample geometry and applies the clearance rules. The direct CLI demo calls this same code without a Codex session.
+
+See [the proposed Creo workflow](#how-the-creo-check-and-engineering-sign-off-would-work) for the production geometry check and engineer sign-off.
+
 ## Run the demo on a Mac
 
 Use Python 3.12 or newer. You also need GitHub CLI (`gh`) to clone this private repository. Install it with `brew install gh` if you use Homebrew. The Codex CLI is needed only for the MCP demo in step 3.
