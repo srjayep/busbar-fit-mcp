@@ -1,0 +1,27 @@
+{
+  "part": {
+    "part_number": "BB-218",
+    "revision": "D",
+    "mating_edge_height_mm": 2.0,
+    "centerline_mm": 0.0
+  },
+  "workflow": {
+    "workflow_id": "cross-section-v1",
+    "method": "Symmetric slot and busbar edge, evaluated at the housing face",
+    "minimum_edge_clearance_mm": 0.5
+  },
+  "changes": {
+    "CR-4172": {
+      "summary": "Connector bracket raised by 5 mm",
+      "part_number": "BB-218",
+      "before": {"rack_revision": "B", "slot_centerline_mm": 0.0, "slot_height_mm": 10.0},
+      "after": {"rack_revision": "C", "slot_centerline_mm": 5.0, "slot_height_mm": 10.0}
+    },
+    "CR-4173": {
+      "summary": "Connector bracket raised by 1 mm",
+      "part_number": "BB-218",
+      "before": {"rack_revision": "B", "slot_centerline_mm": 0.0, "slot_height_mm": 10.0},
+      "after": {"rack_revision": "C", "slot_centerline_mm": 1.0, "slot_height_mm": 10.0}
+    }
+  }
+}
