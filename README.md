@@ -39,9 +39,9 @@ Press **Control+C** in Terminal to stop the website.
 
 ### Real-world hardware
 
-![Rack power connector housing with rigid busbars extending from the rear](https://www.te.com/content/dam/te-com/images/consumer-devices/global/non-rendition/ocp-power-carousel-2-1024x500.jpg)
+![Rack power connector mounted to a rigid copper busbar assembly](docs/images/rack-connector-and-busbar.jpg)
 
-The dark housing is the rack power connector. The flat metal plates extending from the rear are the rigid busbars. [View the hardware reference](https://www.te.com/en/industries/data-centers-ai/applications/open-compute-project/ocp-power.html).
+The long, flat copper strip is the rigid busbar. The black connector housing attaches near the center of the assembly. [Photo source](https://www.astronconnectivity.com/products/flex-center-with-side-rigid-busbar) · [Additional hardware reference](https://www.te.com/en/industries/data-centers-ai/applications/open-compute-project/ocp-power.html).
 
 ### Simulated fit cross-section
 
