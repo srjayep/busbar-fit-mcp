@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 375" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Bus Bar Fit project development and production roadmap</title>
+  <desc id="desc">A development computer runs an AI coding agent with NVIDIA Skills and MCP servers. The Bus Bar Fit project roadmap uses local AI models for development and cloud AI or GPUs for production workloads.</desc>
+  <rect width="340" height="375" rx="10" fill="#fff"/>
+  <path d="M170 50 V70 M170 115 V134 H85 V149 M170 134 H255 V149 M85 201 V218 H255 V201 M170 218 V233 M170 281 V302 H85 V317 M170 302 H255 V317" fill="none" stroke="#475569"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172033">
+  <rect x="45" y="5" width="250" height="45" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"/>
+  <text x="170" y="24.5" font-size="12" font-weight="700">Your MacBook / Windows PC</text>
+  <text x="170" y="40.5" font-size="10">Python · Git · Node.js · VS Code</text>
+  <rect x="45" y="70" width="250" height="45" rx="7" fill="#6366f1" fill-opacity=".12" stroke="#6366f1"/>
+  <text x="170" y="89.5" font-size="12" font-weight="700">AI Coding Agent</text>
+  <text x="170" y="105.5" font-size="10">Codex / Claude Code / Pi</text>
+  <rect x="5" y="149" width="160" height="52" rx="7" fill="#76a926" fill-opacity=".12" stroke="#76a926"/>
+  <text x="85" y="172" font-size="12" font-weight="700">NVIDIA Skills</text>
+  <text x="85" y="188" font-size="10">Specialized knowledge</text>
+  <rect x="175" y="149" width="160" height="52" rx="7" fill="#0d9488" fill-opacity=".12" stroke="#0d9488"/>
+  <text x="255" y="172" font-size="12" font-weight="700">MCP Servers</text>
+  <text x="255" y="188" font-size="10">External tools and data</text>
+  <rect x="45" y="233" width="250" height="48" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"/>
+  <text x="170" y="261" font-size="12" font-weight="700">Bus Bar Fit project</text>
+  <rect x="5" y="317" width="160" height="45" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"/>
+  <text x="85" y="336.5" font-size="12" font-weight="700">Local AI models</text>
+  <text x="85" y="352.5" font-size="10">For development</text>
+  <rect x="175" y="317" width="160" height="45" rx="7" fill="#64748b" fill-opacity=".12" stroke="#64748b"/>
+  <text x="255" y="336.5" font-size="12" font-weight="700">Cloud AI/GPU</text>
+  <text x="255" y="352.5" font-size="10">For production workloads</text>
+  </g>
+</svg>

@@ -345,6 +345,12 @@ The diagram shows candidate integrations for future development.
 
 <img src="docs/images/upcoming-features.svg" alt="Proposed workflow from customer emails, CAD drawings, and part photos through Busbar Fit MCP, agent evaluation, and human engineering approval" width="100%">
 
+### Development and production environments
+
+The proposed setup uses local AI models for development and cloud AI/GPU for production workloads.
+
+<img src="docs/images/development-production-roadmap.svg" alt="Bus Bar Fit project roadmap with local AI models for development and cloud AI/GPU for production workloads" width="100%">
+
 ## License
 
 The original Busbar Fit MCP source code is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies, images, drawings, and other materials remain subject to their respective licenses or terms.
