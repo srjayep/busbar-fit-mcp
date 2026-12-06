@@ -37,9 +37,17 @@ For later sessions, run `.venv/bin/python web_demo.py --open` from the project f
 
 Press **Control+C** in Terminal to stop the website.
 
-The diagram shows a rigid copper busbar pair and a dual-pole rack power connector. The demo checks one pole using synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
+### Real-world hardware
 
-![Copper busbar pair and rack power connector, with a simulated single-pole section showing 4 mm of clearance before the shift and 1 mm of overlap afterward](docs/images/busbar-fit-5mm.png)
+![Rack power connector housing with rigid busbars extending from the rear](https://www.te.com/content/dam/te-com/images/consumer-devices/global/non-rendition/ocp-power-carousel-2-1024x500.jpg)
+
+The dark housing is the rack power connector. The flat metal plates extending from the rear are the rigid busbars. [View the hardware reference](https://www.te.com/en/industries/data-centers-ai/applications/open-compute-project/ocp-power.html).
+
+### Simulated fit cross-section
+
+The two views show the same vertical slice through one connector opening. In Rev C, the housing moves up 5 mm while the copper blade stays fixed. The lower edge of the opening overlaps the blade by 1 mm.
+
+![Matching vertical sections showing 4 mm clearance in Rev B and 1 mm of overlap at the lower connector edge in Rev C](docs/images/busbar-fit-5mm.png)
 
 ## Run the fit check in Terminal
 
