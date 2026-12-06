@@ -3,6 +3,7 @@
 from mcp.server.fastmcp import FastMCP
 
 import fit
+from integration_demo import run_integration
 
 server = FastMCP("busbar-fit")
 
@@ -29,6 +30,12 @@ def get_fit_workflow() -> dict:
 def compare_busbar_fit(change_id: str, part_number: str) -> dict:
     """Compare the before and after rack revisions with the same busbar."""
     return fit.compare_fit(change_id, part_number)
+
+
+@server.tool()
+async def export_busbar_fit_scene(change_id: str, part_number: str) -> dict:
+    """Simulate Windchill evidence and export the fit cross section for Omniverse."""
+    return await run_integration(change_id, part_number)
 
 
 if __name__ == "__main__":

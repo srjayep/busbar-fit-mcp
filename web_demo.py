@@ -29,13 +29,13 @@ class FitToolError(Exception):
     """The MCP server rejected the fit request."""
 
 
-async def call_fit_tool(change_id: str, part_number: str) -> dict:
+async def call_fit_tool(change_id: str, part_number: str, tool: str = "compare_busbar_fit") -> dict:
     async with asyncio.timeout(15):
         async with stdio_client(MCP_SERVER) as (reader, writer):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 result = await session.call_tool(
-                    "compare_busbar_fit", {"change_id": change_id, "part_number": part_number}
+                    tool, {"change_id": change_id, "part_number": part_number}
                 )
 
     message = next((item.text for item in result.content if isinstance(item, TextContent)), None)
@@ -70,7 +70,7 @@ class DemoHandler(BaseHTTPRequestHandler):
                 {"change_id": change_id, "summary": case["summary"], "part_number": case["part_number"]}
                 for change_id, case in DEMO["changes"].items()
             ])
-        elif request.path == "/api/fit":
+        elif request.path in {"/api/fit", "/api/scene"}:
             query = parse_qs(request.query, keep_blank_values=True)
             try:
                 change_id, = query.get("change_id", [])
@@ -79,7 +79,9 @@ class DemoHandler(BaseHTTPRequestHandler):
                 self.send_json({"error": "Provide one change ID and one part number."}, HTTPStatus.BAD_REQUEST)
                 return
             try:
-                report = asyncio.run(call_fit_tool(change_id, part_number))
+                scene = request.path == "/api/scene"
+                tool = "export_busbar_fit_scene" if scene else "compare_busbar_fit"
+                report = asyncio.run(call_fit_tool(change_id, part_number, tool))
             except FitToolError as error:
                 self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
                 return
@@ -87,7 +89,10 @@ class DemoHandler(BaseHTTPRequestHandler):
                 self.log_error("Busbar Fit MCP request failed: %s", error)
                 self.send_json({"error": "The local MCP server could not complete the fit check."}, HTTPStatus.BAD_GATEWAY)
                 return
-            self.send_json(report)
+            if scene:
+                self.respond(HTTPStatus.OK, "application/octet-stream", report["openusd_scene"].encode("utf-8"))
+            else:
+                self.send_json(report)
         else:
             self.send_json({"error": "Page not found."}, HTTPStatus.NOT_FOUND)
 

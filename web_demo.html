@@ -89,6 +89,7 @@
     </div>
     <section class="json" aria-labelledby="json-title">
       <div class="json-header">
+        <a id="scene-download" download="busbar-fit.usda" hidden>Download Omniverse scene</a>
         <h2 id="json-title">MCP JSON result · <code>compare_busbar_fit</code></h2>
         <button id="copy" type="button" disabled>Copy JSON</button>
       </div>
@@ -150,8 +151,12 @@
         metrics.replaceChildren(makeMetric("Before", report.before), makeMetric("After", report.after));
         metrics.hidden = false;
         output.textContent = JSON.stringify(report, null, 2);
+        const sceneLink = document.getElementById("scene-download");
+        sceneLink.href = `/api/scene?${query}`;
+        sceneLink.hidden = false;
         copy.disabled = false;
       } catch (error) {
+        document.getElementById("scene-download").hidden = true;
         output.textContent = "No fit result returned.";
         showError(error);
       } finally {

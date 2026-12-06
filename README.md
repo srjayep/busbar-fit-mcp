@@ -90,3 +90,41 @@ See the [production architecture](docs/production-architecture.md) for the AI ag
 - **Port 8000 is occupied.** Run `.venv/bin/python web_demo.py --open --port 8001`. The server prints the address to open in your browser.
 - If Codex cannot find the tool, run `codex mcp list`, verify `busbar-fit` is listed, and start a new Codex session. If you moved the repo, remove the old registration with `codex mcp remove busbar-fit` and register it again from the new folder.
 - After installing the MCP dependency, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
+
+## Windchill and Omniverse demo
+
+Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
+and export both revisions in one OpenUSD scene. The default case uses simulated
+Windchill evidence and the same local fit calculation as the web demo. Rev B has
+4 mm of clearance and Rev C has 1 mm of overlap. The model uses simplified cross
+sections in millimeters. An engineer reviews the result before any release.
+
+The web demo offers **Download Omniverse scene** after a fit check. MCP clients
+can call `export_busbar_fit_scene` for the report and USDA scene text.
+
+Open the exported file in an Omniverse Kit application. To load it from Python,
+make `open_in_omniverse.py` importable in Kit and run this in its Script Editor:
+
+```python
+import asyncio
+from open_in_omniverse import open_demo
+
+asyncio.ensure_future(open_demo("/absolute/path/to/busbar-fit.usda"))
+```
+
+### Live Windchill document search
+
+Enable PTC's Windchill AI Assistant MCP plugin for your account. Set
+`WINDCHILL_MCP_URL` to its HTTPS MCP endpoint and supply
+`WINDCHILL_AUTHORIZATION` through your environment or secret manager. The latter
+is the full Authorization header value issued by your authentication setup.
+For deployments that require it, set `WINDCHILL_XSRF_TOKEN` as well. For SSO,
+use your PTC-supported client or proxy setup. If your tool schema names the
+search argument differently, set `WINDCHILL_QUERY_FIELD` to the advertised name.
+
+Run `python integration_demo.py --live-windchill --scene busbar-fit.usda`.
+Live search adds authorized document evidence to the report. The clearance
+calculation still uses the synthetic geometry. The exported scene opens
+directly in Kit and does not require a SceneLink deployment.
+
+[Windchill AI Assistant MCP documentation](https://support.ptc.com/help/windchill/ai_plugin/en/Windchill_Help_Center/document_vault/WCAIAssistAIPluginMCPServer.html)

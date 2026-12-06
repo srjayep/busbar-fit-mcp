@@ -38,7 +38,10 @@ class MCPTest(unittest.IsolatedAsyncioTestCase):
             tools = await client.list_tools()
             self.assertEqual(
                 {tool.name for tool in tools.tools},
-                {"get_change_request", "get_released_part", "get_fit_workflow", "compare_busbar_fit"},
+                {
+                    "get_change_request", "get_released_part", "get_fit_workflow",
+                    "compare_busbar_fit", "export_busbar_fit_scene",
+                },
             )
             response = await client.call_tool(
                 "compare_busbar_fit", {"change_id": "CR-4172", "part_number": "BB-218"}
@@ -49,3 +52,12 @@ class MCPTest(unittest.IsolatedAsyncioTestCase):
                 "compare_busbar_fit", {"change_id": "invalid", "part_number": "BB-218"}
             )
             self.assertTrue(error.isError)
+
+            scene = await client.call_tool(
+                "export_busbar_fit_scene", {"change_id": "CR-4172", "part_number": "BB-218"}
+            )
+            self.assertFalse(scene.isError)
+            payload = scene.structuredContent or json.loads(scene.content[0].text)
+            self.assertEqual(payload["report"]["before"]["signed_edge_clearance_mm"], 4)
+            self.assertEqual(payload["report"]["after"]["signed_edge_clearance_mm"], -1)
+            self.assertIn('def Xform "After"', payload["openusd_scene"])
