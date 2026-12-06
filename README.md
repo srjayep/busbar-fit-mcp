@@ -1,7 +1,6 @@
 # Busbar Fit MCP
 
 **Human-in-the-loop agentic AI for engineering change review**
-** Welcome pull requests to make this Multimodal Agent**
 
 ## Use case
 
@@ -275,3 +274,10 @@ The Python runner binds the case and checks the disposition before calculating
 impact. The model summaries never become approval inputs.
 The sample reviewer names are demo inputs. A production system would retrieve
 approved dispositions from an authenticated quality workflow.
+
+## Contributing
+
+Pull requests are welcome to help turn this project into a **multimodal agent**.
+One starting point is to let the agent read an annotated engineering drawing
+or screenshot, identify the proposed change, and ask an engineer to confirm
+the extracted details before running the fit check.
