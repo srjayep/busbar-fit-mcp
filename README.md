@@ -25,8 +25,8 @@ The **solid arrow** points to the connector’s mating jaws. When the server sli
 ![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
 
 On the local demo website, choose **Explore the rack hardware and fit slider**.
-Use the connector illustration and OCP busbar drawing to identify the real
-parts, then move the simulated housing while the copper busbar stays fixed.
+Use the hardware illustration to identify the connector and busbar, then move
+the simulated housing while the copper busbar stays fixed.
 
 | Connector lift | Simulated result |
 | --- | --- |
@@ -38,8 +38,6 @@ Return to the main demo and run **CR-4172** to see the 5 mm change reported
 through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
 3D. The slider uses the demo dimensions. A production fit check requires the
 released assembly geometry and tolerances.
-
-[OCP ORv3 busbar drawing](https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf#page=10)
 
 ## Engineering-to-supply-chain workflow
 
