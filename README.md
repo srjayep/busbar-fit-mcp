@@ -61,7 +61,20 @@ The AI agent can gather evidence and call engineering and traceability tools thr
 
 The [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) traces a sample lot to individual serial numbers and shows delivery risk after a sample disposition is applied. Connecting those decisions to live inventory, purchase orders, and build schedules is a production extension.
 
-## Repository layout
+## How do you run this project on MacBook (strictly Mac)
+
+If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
+
+```bash
+brew install python@3.12 gh
+gh auth login
+gh repo clone srjayep/busbar-fit-mcp
+cd busbar-fit-mcp
+```
+
+Sign in to GitHub with an account that has access to the private repo. If you already cloned it, open the project folder and run `git pull --ff-only`.
+
+### Repository layout
 
 | Path | Responsibility |
 | --- | --- |
@@ -75,19 +88,6 @@ The [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) trac
 
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
-
-## Set up your Mac
-
-If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
-
-```bash
-brew install python@3.12 gh
-gh auth login
-gh repo clone srjayep/busbar-fit-mcp
-cd busbar-fit-mcp
-```
-
-Sign in to GitHub with an account that has access to the private repo. If you already cloned it, open the project folder and run `git pull --ff-only`.
 
 ## Run the local website
 
