@@ -1,6 +1,7 @@
 # Busbar Fit MCP
 
 **Human-in-the-loop agentic AI for engineering change review**
+** Welcome pull requests to make this Multimodal Agent**
 
 ## Use case
 
