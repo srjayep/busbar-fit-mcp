@@ -16,16 +16,16 @@ The demo checks that design change at the connector opening. In this simulated e
 
 ### Real-world hardware
 
-![Amphenol BK350 connector and ORv3 test busbar with arrows marking the mating areas](docs/images/bk350-busbar-mating-points.webp)
+![Rack power connector and ORv3 test busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
 
-The **solid arrow** points to the BK350’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo. Amphenol’s cross-section shows how they fit together. [Mating cross-section](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/gs-20-0865.pdf?utm_source=chatgpt.com#page=3)
+The **solid arrow** points to the connector’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo.
 
-### BK350 hardware and fit slider
+### Rack hardware and fit slider
 
-![Looping BK350 fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/bk350-fit-animation.gif)
+![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
 
-On the local demo website, choose **Explore the BK350 hardware and fit slider**.
-Use the Amphenol connector image and OCP busbar drawing to identify the real
+On the local demo website, choose **Explore the rack hardware and fit slider**.
+Use the connector illustration and OCP busbar drawing to identify the real
 parts, then move the simulated housing while the copper busbar stays fixed.
 
 | Connector lift | Simulated result |
@@ -39,7 +39,6 @@ through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
 3D. The slider uses the demo dimensions. A production fit check requires the
 released assembly geometry and tolerances.
 
-[Amphenol BK350 product image](https://www.amphenol-cs.com/product-series/ocp-48v-barklip-bk350.html) ·
 [OCP ORv3 busbar drawing](https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf#page=10)
 
 ## Engineering-to-supply-chain workflow

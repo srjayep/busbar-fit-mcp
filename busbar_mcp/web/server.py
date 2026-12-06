@@ -23,7 +23,8 @@ WEB_ASSETS = Path(__file__).resolve().parent / "assets"
 ASSETS = {
     "/supplier-deviation": (WEB_ASSETS / "supplier_deviation_web.html", "text/html; charset=utf-8"),
     "/supplier-deviation.js": (WEB_ASSETS / "supplier_deviation_web.js", "text/javascript; charset=utf-8"),
-    "/bk350": (WEB_ASSETS / "bk350_demo.html", "text/html; charset=utf-8"),
+    "/rack-fit": (WEB_ASSETS / "rack_fit_demo.html", "text/html; charset=utf-8"),
+    "/rack-connector-mating-points.webp": (ROOT / "docs/images/rack-connector-mating-points.webp", "image/webp"),
     "/fit-viewer.js": (WEB_ASSETS / "fit_viewer.js", "text/javascript; charset=utf-8"),
     "/": (WEB_ASSETS / "web_demo.html", "text/html; charset=utf-8"),
     "/fit-diagram.png": (ROOT / "docs/images/busbar-fit-5mm.png", "image/png"),
