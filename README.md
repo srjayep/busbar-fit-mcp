@@ -276,6 +276,63 @@ impact. The model summaries never become approval inputs.
 The sample reviewer names are demo inputs. A production system would retrieve
 approved dispositions from an authenticated quality workflow.
 
+## Synthetic engineering changes and agent evaluation
+
+The [eight-case preview](evaluation/data/preview.jsonl) and [1,000-scenario dataset](evaluation/data/scenarios.jsonl.gz)
+cover passing fits, interference, clearance below the minimum, missing inputs, and engineering approval.
+Each row includes rack and connector identifiers, the busbar revision, bracket movement, fit results,
+inventory and open orders, the build date, shipment risk, and a customer request.
+
+The generator uses the same deterministic cross-section function as the demo. Shipment labels use
+a synthetic policy: only purchase orders scheduled to arrive by the build date count toward coverage.
+A passing fit can still require engineering approval or have insufficient material.
+
+### Generate cases locally
+
+From the repository root after the MacBook setup:
+
+```bash
+.venv/bin/python -m evaluation.generate --count 8 --output /tmp/busbar-preview.jsonl
+.venv/bin/python -m evaluation.generate --count 1000 --seed 4172 --output /tmp/busbar-scenarios.jsonl
+```
+
+### Optionally use NVIDIA Data Designer
+
+Use a separate virtual environment for Data Designer. Its local samplers vary the nominal clearance
+input and customer request style. The project derives the actual before-and-after clearance and status
+from the engineering calculation. These sampler commands need no model API key.
+
+```bash
+python3.12 -m venv /tmp/busbar-data-designer
+/tmp/busbar-data-designer/bin/python -m pip install data-designer==1.1.0
+/tmp/busbar-data-designer/bin/data-designer validate evaluation/data_designer_config.py
+/tmp/busbar-data-designer/bin/data-designer preview evaluation/data_designer_config.py -n 8 --non-interactive
+/tmp/busbar-data-designer/bin/data-designer create evaluation/data_designer_config.py -n 1000 \
+  --dataset-name scenario_inputs --artifact-path /tmp/busbar-designer --output-format jsonl --no-tui
+.venv/bin/python -m evaluation.generate --count 1000 --seed 4172 \
+  --designer-samples /tmp/busbar-designer/scenario_inputs/scenario_inputs.jsonl \
+  --output /tmp/busbar-scenarios.jsonl
+```
+
+Keep the exported sampler rows if you want to reproduce a Data Designer run. The committed dataset
+was generated using those samplers.
+
+### Evaluate the AI agent
+
+Install and sign in to Codex as described in [Run the AI agent](#run-the-ai-agent), then run:
+
+```bash
+.venv/bin/python -m evaluation.evaluate evaluation/data/preview.jsonl \
+  --limit 8 --output /tmp/busbar-evaluation-results.jsonl
+```
+
+The runner starts a fresh Codex session for each case and supplies a separate MCP server with that
+case's synthetic evidence. It checks whether Codex called both the fit and supply tools and reported
+the expected clearances, fit status, shipment risk, and approval requirement. Results are written
+per case as JSONL, with a pass count and per-field counts printed in Terminal. A failed case or
+runtime error returns a nonzero exit status. Use a small limit before running the full corpus because
+each scenario invokes Codex separately.
+
 ## Contributing
 
 Pull requests are welcome to help turn this project into a **multimodal agent**.
