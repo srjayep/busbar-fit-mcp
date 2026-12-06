@@ -118,7 +118,7 @@ For a repeatable run, include change `CR-4172` and busbar `BB-218`. Look for `co
 
 **Copperline’s response to Summit:** “The simulated Rev C fit check found **1 mm of interference** with the existing busbar. Engineering needs to approve a compatible configuration. Friday’s shipment remains unconfirmed until we verify eligible stock, incoming orders, and the build cutoff.”
 
-**Try another case:** Ask Codex to check `CR-4173`, or run `python3.12 demo.py CR-4173 BB-218`. The 1 mm shift leaves 3 mm of clearance.
+**Try another case:** Ask AI agent to check `CR-4173`, or run `python3.12 demo.py CR-4173 BB-218`. The 1 mm shift leaves 3 mm of clearance.
 
 ### Codex run evidence
 
