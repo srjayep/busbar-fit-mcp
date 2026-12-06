@@ -94,7 +94,7 @@ python3.12 -m venv .venv
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
 
-## Run the same check with the AI agent
+## Run the AI agent
 
 From the project folder, install Codex if needed and register the MCP server once:
 
