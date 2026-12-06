@@ -114,11 +114,15 @@ Look for the `compare_busbar_fit` MCP call in Codex's tool activity. Codex choos
 
 **Friday shipment question and fit-check details**
 
-![Codex compares rack revisions B and C for BB-218, showing 4 mm clearance before the move and 1 mm interference after](docs/images/codex-friday-shipment.webp)
+The simulated fit goes from **4 mm clearance** to **1 mm interference** after the 5 mm bracket move.
+
+![Codex compares rack revisions B and C for BB-218, showing 4 mm clearance before the move and 1 mm interference after](docs/images/codex-friday-shipment-light.webp)
 
 **Follow-up impact analysis**
 
-![Codex summarizes the simulated assembly, inventory, shipment, and engineering release implications for CR-4172](docs/images/codex-impact-analysis.webp)
+Codex explains the **assembly, inventory, and shipment implications** and flags what Engineering must verify before release.
+
+![Codex summarizes the simulated assembly, inventory, shipment, and engineering release implications for CR-4172](docs/images/codex-impact-analysis-light.webp)
 
 ## Rules and engineer review
 
