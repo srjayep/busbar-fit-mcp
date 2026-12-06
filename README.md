@@ -122,9 +122,9 @@ For a repeatable run, include change `CR-4172` and busbar `BB-218`. Look for `co
 
 **Try another case:** Ask AI agent to check `CR-4173`, or run `python3.12 demo.py CR-4173 BB-218`. The 1 mm shift leaves 3 mm of clearance.
 
-### Codex run evidence
+### AI agent run evidence
 
-**Friday shipment question and fit-check details**
+**Friday shipment question and engineering change fit-check details**
 
 The simulated fit goes from **4 mm clearance** to **1 mm interference** after the 5 mm bracket move.
 
@@ -132,15 +132,15 @@ The simulated fit goes from **4 mm clearance** to **1 mm interference** after th
 
 **Follow-up impact analysis**
 
-Codex explains the **assembly, inventory, and shipment implications** and flags what Engineering must verify before release.
+AI agent explains the **assembly, inventory, and shipment implications** and flags what Engineering must verify before release.
 
 ![Codex summarizes the simulated assembly, inventory, shipment, and engineering release implications for CR-4172](docs/images/codex-impact-analysis-light.webp)
 
 **Supply chain risk and purchase order details**
 
-Codex identifies the stock balances, open purchase order lines, supplier commitments, and build demand needed to quantify Friday’s risk. Actual stock and purchase order quantities are unverified in this run.
+AI agent identifies the stock balances, open purchase order lines, supplier commitments, and build demand needed to quantify Friday’s risk. Actual stock and purchase order quantities are unverified in this run.
 
-![Codex identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-light.webp)
+![AI agent identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-light.webp)
 
 ## Run the local website
 
@@ -176,7 +176,7 @@ DesignVault evidence and the same local fit calculation as the web demo. The
 model uses simplified cross-sections in millimeters. An engineer reviews the
 result before any release.
 
-The web demo offers **Download 3Dverse scene** after a fit check. MCP clients
+The web demo offers **Download 3Dverse scene** after a engineering change fit check. MCP clients
 can call `export_busbar_fit_scene` for the report and USDA scene text.
 
 Open the exported file in an OpenUSD-compatible viewer. For a Kit-based
