@@ -2,6 +2,8 @@
 
 Can an existing busbar still fit after a rack design change moves the connector by 5 mm? This Mac demo runs a simulated 2D fit check. Run it in your browser or Terminal, or ask Codex to call it through MCP.
 
+[Launch the website](#run-the-local-website) to see the fit results and raw MCP JSON in your browser.
+
 ## 1. Set up your Mac
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
@@ -32,15 +34,17 @@ The demo uses synthetic dimensions. The busbar stays fixed while the connector s
 
 ### Run the local website
 
-From the project folder, install the MCP dependency and start the web server:
+From the project folder, install the MCP dependency and launch the website:
 
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python web_demo.py
+.venv/bin/python web_demo.py --open
 ```
 
-Open [the local demo](http://127.0.0.1:8000), choose a change request, and click **Run fit check**. The website starts the local Busbar Fit MCP server for each check, calls `compare_busbar_fit` over stdio, and displays the before-and-after results and raw tool JSON. The website can run without a Codex login. Press **Control+C** in Terminal to stop it. If port 8000 is occupied, pass `--port 8001` and open the address printed in Terminal.
+If a browser tab doesn’t open, visit [the local demo](http://127.0.0.1:8000) on the same Mac. Choose a change request and click **Run fit check**. The website starts `fit_server.py` for each check, calls `compare_busbar_fit` over MCP, and displays the before-and-after results and raw tool JSON. Run `web_demo.py` for the browser interface. Codex uses `fit_server.py` directly for tool calls in its own interface.
+
+Press **Control+C** in Terminal to stop the website. If port 8000 is occupied, add `--port 8001` to the launch command.
 
 ## 3. Run the same check with the AI agent
 

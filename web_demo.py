@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import sys
 from urllib.parse import parse_qs, urlsplit
+import webbrowser
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -94,10 +95,14 @@ class DemoHandler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000, help="local port (default: 8000)")
+    parser.add_argument("--open", action="store_true", help="open the website in your browser")
     args = parser.parse_args()
     with ThreadingHTTPServer(("127.0.0.1", args.port), DemoHandler) as server:
-        print(f"Busbar Fit Demo is running at http://127.0.0.1:{server.server_port}", flush=True)
+        url = f"http://127.0.0.1:{server.server_port}"
+        print(f"Busbar Fit Demo is running at {url}", flush=True)
         try:
+            if args.open and not webbrowser.open(url):
+                print(f"Open {url} in your browser.", flush=True)
             server.serve_forever()
         except KeyboardInterrupt:
             pass
