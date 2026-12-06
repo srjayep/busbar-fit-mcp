@@ -89,30 +89,6 @@ Sign in to GitHub with an account that has access to the private repo. If you al
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
 
-## Run the local website
-
-Open Terminal in the `busbar-fit-mcp` folder. Create the virtual environment and install the MCP dependency once, then launch the website.
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python web_demo.py --open
-```
-
-For later sessions, run `.venv/bin/python web_demo.py --open` from the project folder. Keep that Terminal session running while you use the site. If the browser tab doesn’t open, visit [the local demo](http://127.0.0.1:8000) on the same Mac.
-
-1. Choose **CR-4172** and click **Run fit check**.
-2. Check for **4 mm clearance in Rev B** and **1 mm overlap in Rev C**. The JSON shows `-1.0` mm and `interference` for Rev C.
-3. Use **Copy JSON** to copy the raw response from the `compare_busbar_fit` MCP tool.
-
-Press **Control+C** in Terminal to stop the website.
-
-## Run the fit check in Terminal
-
-```bash
-python3.12 demo.py
-```
-
 ## Run the same check with the AI agent
 
 From the project folder, install Codex if needed and register the MCP server once:
@@ -153,6 +129,30 @@ Codex explains the **assembly, inventory, and shipment implications** and flags 
 Codex identifies the stock balances, open purchase order lines, supplier commitments, and build demand needed to quantify Friday’s risk. Actual stock and purchase order quantities are unverified in this run.
 
 ![Codex identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-light.webp)
+
+## Run the local website
+
+Open Terminal in the `busbar-fit-mcp` folder. Create the virtual environment and install the MCP dependency once, then launch the website.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python web_demo.py --open
+```
+
+For later sessions, run `.venv/bin/python web_demo.py --open` from the project folder. Keep that Terminal session running while you use the site. If the browser tab doesn’t open, visit [the local demo](http://127.0.0.1:8000) on the same Mac.
+
+1. Choose **CR-4172** and click **Run fit check**.
+2. Check for **4 mm clearance in Rev B** and **1 mm overlap in Rev C**. The JSON shows `-1.0` mm and `interference` for Rev C.
+3. Use **Copy JSON** to copy the raw response from the `compare_busbar_fit` MCP tool.
+
+Press **Control+C** in Terminal to stop the website.
+
+## Run the fit check in Terminal
+
+```bash
+python3.12 demo.py
+```
 
 ## Rules and engineer review
 
