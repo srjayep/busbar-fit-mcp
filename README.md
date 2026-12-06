@@ -2,62 +2,17 @@
 
 ## Use case
 
-A customer moves a server-rack connector bracket **5 mm** to make room for cooling hardware. The busbar stays fixed, the supplier may already have cut the parts, and the next build is approaching. **Can the supplier still ship the existing busbars?**
+**Summit Rack Systems** builds server racks, and **Copperline Components** supplies the copper busbar and mating connector. Summit moves the connector bracket up **5 mm** to make room for cooling hardware. It asks Copperline, **“Can we still use the busbars we already ordered for Friday’s build?”** Both companies are fictional.
 
-The demo checks that design change at the connector opening. In this simulated example, **4 mm of clearance becomes 1 mm of interference**.
+The demo follows that question through customer intake, engineering review, design change, and supply chain risk. The simulated fit check shows **4 mm of clearance on Rack Rev B** and **1 mm of interference on Rack Rev C**.
 
-### How AI helps
-
-1. **Find the right engineering records.** The agent takes the customer's question in plain English and uses MCP tools to look up change `CR-4172`, busbar `BB-218`, and the baseline and proposed rack revisions.
-2. **Run and explain the fit check.** The agent calls the automated check. The tool calculates the clearance, and the agent explains the result alongside the before-and-after geometry.
-3. **Give engineering and supply chain a shared answer.** Engineering and Quality decide whether parts can be used, reworked, or held. Procurement and Planning use that decision to assess shipment risk. A separate simulated supplier-deviation case shows how to trace a busbar lot to affected racks and delivery dates.
-
-[Run the AI agent](#run-the-same-check-with-the-ai-agent) · [See the AI agent run evidence](#codex-run-evidence)
+[Run the AI agent](#run-the-same-check-with-the-ai-agent) · [See the AI agent run evidence](#codex-run-evidence) · [Run the local website](#run-the-local-website)
 
 ### Real-world hardware
 
 ![Rack power connector and ORv3 test busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
 
 The **solid arrow** points to the connector’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo.
-
-### Rack hardware and fit slider
-
-![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
-
-On the local demo website, choose **Explore the rack hardware and fit slider**.
-Use the hardware illustration to identify the connector and busbar, then move
-the simulated housing while the copper busbar stays fixed.
-
-| Connector lift | Simulated result |
-| --- | --- |
-| 0 mm | 4 mm clearance |
-| 4 mm | Edges touch |
-| 5 mm | 1 mm overlap |
-
-Return to the main demo and run **CR-4172** to see the 5 mm change reported
-through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
-3D. The slider uses the demo dimensions. A production fit check requires the
-released assembly geometry and tolerances.
-
-## Engineering-to-supply-chain workflow
-
-```mermaid
-flowchart TD
-    A["Customer design change or supplier deviation"]
-    B["Intake and traceability · Identify affected parts, revisions, lots, and serials"]
-    C["Engineering validation · Check fit or review process and inspection evidence"]
-    D{"Engineering and quality disposition"}
-    E["Supply chain impact · Assess inventory, open orders, builds, and delivery dates"]
-    F["Collect missing evidence or reinspect"]
-    A --> B --> C --> D
-    D -->|Disposition recorded| E
-    D -->|More evidence needed| F
-    F --> C
-```
-
-The AI agent can gather evidence and call engineering and traceability tools through MCP. The fit tool calculates clearance or interference, and engineering and quality decide which units can proceed, need rework, or stay on hold.
-
-The [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) traces a sample lot to individual serial numbers and shows delivery risk after a sample disposition is applied. Connecting those decisions to live inventory, purchase orders, and build schedules is a production extension.
 
 ## How do you run this project on MacBook (strictly Mac)
 
@@ -71,6 +26,13 @@ cd busbar-fit-mcp
 ```
 
 Sign in to GitHub with an account that has access to the private repo. If you already cloned it, open the project folder and run `git pull --ff-only`.
+
+Create the virtual environment and install the project dependencies once:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
 
 ### Repository layout
 
@@ -87,24 +49,55 @@ Sign in to GitHub with an account that has access to the private repo. If you al
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
 
+## Engineering-to-supply-chain workflow
+
+```mermaid
+flowchart TD
+    A["1. Summit requests a fit check for the bracket change"]
+    B["2. Customer Engineering · Intake and Traceability Agent"]
+    C["3. Product Engineering · Engineering Validation Agent"]
+    D{"4. Design Engineering and Quality review the options"}
+    E["5. Supply Chain · Supply Chain Impact Agent"]
+    F["6. Copperline reports findings and delivery risk to Summit"]
+
+    A --> B --> C --> D
+    D -->|Check revised bracket or busbar| C
+    D -->|Record the disposition| E --> F
+```
+
+| Department | What happens |
+| --- | --- |
+| **Customer Engineering** | The Intake and Traceability Agent identifies change `CR-4172`, busbar `BB-218 Rev D`, and the rack revisions to compare. |
+| **Product Engineering** | The Engineering Validation Agent calls the MCP fit-check tool and explains where the housing overlaps the busbar. |
+| **Design Engineering and Quality** | Summit evaluates a bracket adjustment. Copperline evaluates whether the busbar can be reused or reworked. Engineering and Quality approve the configuration and record what can be used, reworked, or held. |
+| **Supply Chain** | The Supply Chain Impact Agent identifies the stock, open purchase orders, supplier commitments, and build cutoff that Procurement and Planning need to verify. Copperline uses that evidence to respond to Summit. |
+
+The agent roles describe the workflow. Codex handles the fit-check conversation in this walkthrough. The separate [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) uses sample lot, inspection, and delivery records to demonstrate the three stages. Live purchase order and inventory integration is a production extension.
+
+The same handoff applies between plants. A rack assembly plant provides the revised design and build date, the components plant confirms what it has made, and Planning checks approved stock and incoming plant transfers.
+
 ## Run the same check with the AI agent
 
 From the project folder, install Codex if needed and register the MCP server once:
 
 ```bash
 brew install --cask codex
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 codex mcp add busbar-fit -- "$PWD/.venv/bin/python" "$PWD/fit_server.py"
 codex mcp list
 codex
 ```
 
-Sign in to Codex if prompted. At the **Codex prompt**, enter:
+Sign in to Codex if prompted. Enter Summit’s request at the **Codex prompt**:
 
-> Use the busbar-fit MCP tools to look up change CR-4172 and busbar BB-218. Call `compare_busbar_fit` and report the before-and-after clearances and fit statuses.
+> We moved the connector bracket up 5 mm. Can you still ship the busbars for Friday’s build?
 
-Look for the `compare_busbar_fit` MCP call in Codex's tool activity. Codex chooses the tool and explains its output. The same Python code calculates the result in both demos.
+For a repeatable run, include change `CR-4172` and busbar `BB-218`. Look for `compare_busbar_fit` in Codex’s tool activity. The tool calculates fit, and the agent explains the evidence.
+
+1. **Design review.** Ask, “Which part and revisions did you check, and where is the interference?”
+2. **Design change.** Ask, “What should Summit validate if it wants to keep the existing busbar?”
+3. **Supply chain risk.** Ask, “What inventory, purchase order, and build details do we need before confirming shipment?”
+
+**Copperline’s response to Summit:** “The simulated Rev C fit check found **1 mm of interference** with the existing busbar. Engineering needs to approve a compatible configuration. Friday’s shipment remains unconfirmed until we verify eligible stock, incoming orders, and the build cutoff.”
 
 **Try another case:** Ask Codex to check `CR-4173`, or run `python3.12 demo.py CR-4173 BB-218`. The 1 mm shift leaves 3 mm of clearance.
 
@@ -130,31 +123,50 @@ Codex identifies the stock balances, open purchase order lines, supplier commitm
 
 ## Run the local website
 
-Open Terminal in the `busbar-fit-mcp` folder. Create the virtual environment and install the MCP dependency once, then launch the website.
+From the `busbar-fit-mcp` folder, launch the website using the MacBook setup above.
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python web_demo.py --open
 ```
 
 For later sessions, run `.venv/bin/python web_demo.py --open` from the project folder. Keep that Terminal session running while you use the site. If the browser tab doesn’t open, visit [the local demo](http://127.0.0.1:8000) on the same Mac.
 
-1. Choose **CR-4172** and click **Run fit check**.
-2. Check for **4 mm clearance in Rev B** and **1 mm overlap in Rev C**. The JSON shows `-1.0` mm and `interference` for Rev C.
-3. Use **Copy JSON** to copy the raw response from the `compare_busbar_fit` MCP tool.
+Use the same request from Summit. Copperline walks through the evidence with the browser controls.
+
+| Step | What to show |
+| --- | --- |
+| **1. Customer request** | Select **CR-4172** and click **Run fit check**. |
+| **2. Design review** | Select **View 3Dverse 3D model** to compare Rev B’s 4 mm clearance with Rev C’s 1 mm overlap. **Copy JSON** shows the raw MCP result. |
+| **3. Design change** | Open the rack hardware and fit slider to see how a bracket position affects clearance. Engineering would validate and approve any revised production design. |
+| **4. Supply chain risk** | Open **Explore supplier traceability and delivery impact**. In this separate supplier case, Copperline traces busbar lot `BB-218-L17` to 12 Rev B racks using connector `CON-350`. Run intake and click **Apply sample disposition** to see the five deliveries at risk. |
+| **5. Report back to Summit** | Use the fit result and sample delivery assessment to explain what was verified, what requires engineering approval, and what needs supplier confirmation before promising a ship date. |
+
+The website buttons run the demo tools through MCP. The Codex walkthrough shows the agent interpreting the request and choosing tools.
+
+[![Busbar fit check and supplier lot traceability through engineering review and delivery impact](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
 
 Press **Control+C** in Terminal to stop the website.
 
+### Rack hardware and fit slider
+
+![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
+
+On the local demo website, choose **Explore the rack hardware and fit slider**.
+Use the hardware illustration to identify the connector and busbar, then move
+the simulated housing while the copper busbar stays fixed.
+
+| Connector lift | Simulated result |
+| --- | --- |
+| 0 mm | 4 mm clearance |
+| 4 mm | Edges touch |
+| 5 mm | 1 mm overlap |
+
+Return to the main demo and run **CR-4172** to see the 5 mm change reported
+through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
+3D. The slider uses the demo dimensions. A production fit check requires the
+released assembly geometry and tolerances.
+
 ### DesignVault and 3Dverse demo
-
-**Copperline Components** and **Summit Rack Systems** are fictional companies. Copperline supplies the power busbar and connector. Summit assembles the racks. A rack revision identifies the design, and a rack serial number identifies an individual unit.
-
-- **Customer design change.** Summit raises the connector bracket 5 mm and asks whether it can still use the busbars ordered for Friday’s build. The AI agent identifies the part and revisions and calls the fit-check tool. With busbar `BB-218 Rev D` fixed, the simulated fit changes from **4 mm clearance on Rack Rev B** to **1 mm overlap on Rack Rev C**. Summit can check whether adjusting the bracket restores fit. Copperline can assess rework or replacement if the busbar needs to change.
-- **Supplier deviation.** Copperline reports using an alternate forming fixture on busbar lot `BB-218-L17`. The agent traces that lot to **12 individual Rev B racks** that use connector `CON-350`. Engineering and Quality review the inspections, and the demo flags **five deliveries at risk** from late rework or pending inspection.
-- **Two plants in one company.** The same handoff applies if Copperline’s Components Plant supplies its Rack Assembly Plant. Assembly provides the revised design and build date, Components confirms what it has made, and Planning checks whether approved inventory and incoming plant transfers can cover the build.
-
-[![Busbar fit check and supplier lot traceability through engineering review and delivery impact](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
 
 Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
 and export both revisions in one OpenUSD scene. The default case uses simulated
