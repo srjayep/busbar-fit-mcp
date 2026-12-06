@@ -337,7 +337,7 @@ per case as JSONL, with a pass count and per-field counts printed in Terminal. A
 runtime error returns a nonzero exit status. Use a small limit before running the full corpus because
 each scenario invokes Codex separately.
 
-## Upcoming features
+## Upcoming features - Future Roadmap/Releases
 
 The roadmap proposes a multimodal agent that can review customer emails, CAD drawings, and part photos together. It would use Busbar Fit MCP to bring engineering and supply chain evidence into one review, with agent evaluation and human engineering approval before a business decision.
 
