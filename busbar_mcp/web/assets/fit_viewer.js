@@ -27,22 +27,48 @@ function enableFitViewer(query) {
   modelButton.hidden = false;
 }
 
-function drawFitModel(canvas, boxes, clearance) {
-  const context = canvas.getContext("2d");
-  const yaw = Number(modelAngle.value) * Math.PI / 180;
+function boxCorners(center, size) {
+  return Array.from({length: 8}, (_, index) =>
+    center.map((value, axis) => value + size[axis] * ((index & (1 << axis)) ? 0.5 : -0.5)));
+}
+
+function fitProjection(boxes, width, height, angle) {
+  const yaw = angle * Math.PI / 180;
   const pitch = 0.32;
-  const scale = 9;
-  function project([x, y, z]) {
-    const horizontal = x * Math.cos(yaw) + z * Math.sin(yaw);
-    const depth = -x * Math.sin(yaw) + z * Math.cos(yaw);
-    const vertical = y * Math.cos(pitch) - depth * Math.sin(pitch);
-    return [canvas.width / 2 + horizontal * scale,
-      canvas.height / 2 - vertical * scale, depth * Math.cos(pitch) + y * Math.sin(pitch)];
+  const sinYaw = Math.sin(yaw);
+  const cosYaw = Math.cos(yaw);
+  const sinPitch = Math.sin(pitch);
+  const cosPitch = Math.cos(pitch);
+  function rotate([x, y, z]) {
+    const depth = -x * sinYaw + z * cosYaw;
+    return [x * cosYaw + z * sinYaw, y * cosPitch - depth * sinPitch,
+      depth * cosPitch + y * sinPitch];
   }
 
+  // Use the union of both revisions so they retain a common center and scale.
+  const corners = boxes.flatMap(([, center, size]) => boxCorners(center, size).map(rotate));
+  const xs = corners.map(([x]) => x);
+  const ys = corners.map(([, y]) => y);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+  const padding = 20;
+  const scale = Math.min((width - 2 * padding) / (maxX - minX),
+    (height - 2 * padding) / (maxY - minY));
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+
+  return point => {
+    const [x, y, depth] = rotate(point);
+    return [width / 2 + (x - centerX) * scale, height / 2 - (y - centerY) * scale, depth];
+  };
+}
+
+function drawFitModel(canvas, boxes, clearance, project) {
+  const context = canvas.getContext("2d");
   const polygons = boxes.flatMap(([, center, size, color]) => {
-    const corners = Array.from({length: 8}, (_, index) =>
-      project(center.map((value, axis) => value + size[axis] * ((index & (1 << axis)) ? 0.5 : -0.5))));
+    const corners = boxCorners(center, size).map(project);
     return faces.map((face, index) => {
       const points = face.map(vertex => corners[vertex]);
       const shade = [0.7, 1.05, 0.78, 1.18, 0.86, 0.94][index];
@@ -124,10 +150,15 @@ modelButton.addEventListener("click", async () => {
       canvas.setAttribute("role", "img");
       canvas.setAttribute("aria-label", `${title.textContent}. ${summary.textContent}`);
       card.append(title, summary, canvas, sizes);
-      return {card, draw: () => drawFitModel(canvas, dimensions.boxes, clearance)};
+      return {card, canvas, draw: project => drawFitModel(canvas, dimensions.boxes, clearance, project)};
     });
     modelGrid.replaceChildren(...views.map(view => view.card));
-    modelAngle.oninput = () => views.forEach(view => view.draw());
+    const boxes = [...geometry.before.boxes, ...geometry.after.boxes];
+    const {width, height} = views[0].canvas;
+    modelAngle.oninput = () => {
+      const project = fitProjection(boxes, width, height, Number(modelAngle.value));
+      views.forEach(view => view.draw(project));
+    };
     modelAngle.oninput();
     modelStatus.textContent = "";
     modelContent.hidden = false;
