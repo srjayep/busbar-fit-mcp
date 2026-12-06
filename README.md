@@ -4,7 +4,7 @@ Can an existing busbar still fit after a rack design change moves the connector 
 
 [Launch the website](#run-the-local-website) to see the fit results and raw MCP JSON in your browser.
 
-## 1. Set up your Mac
+## Set up your Mac
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
 
@@ -17,24 +17,9 @@ cd busbar-fit-mcp
 
 Sign in to GitHub with an account that has access to the private repo. If you already cloned it, open the project folder and run `git pull --ff-only`.
 
-## 2. Run the fit demo
+## Run the local website
 
-```bash
-python3.12 demo.py
-```
-
-| Rack revision | Result |
-|---|---|
-| Rev B, original | **4 mm clearance** |
-| Rev C, connector shifted 5 mm | **1 mm overlap**. The output shows `-1.0` mm and `interference`. |
-
-The demo uses synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
-
-![Simulated busbar fit showing 4 mm of clearance before the connector shift and 1 mm of overlap afterward](docs/images/busbar-fit-5mm.png)
-
-### Run the local website
-
-From the project folder, install the MCP dependency and launch the website:
+Open Terminal in the `busbar-fit-mcp` folder. Create the virtual environment and install the MCP dependency once, then launch the website.
 
 ```bash
 python3.12 -m venv .venv
@@ -42,11 +27,25 @@ python3.12 -m venv .venv
 .venv/bin/python web_demo.py --open
 ```
 
-If a browser tab doesn’t open, visit [the local demo](http://127.0.0.1:8000) on the same Mac. Choose a change request and click **Run fit check**. The website starts `fit_server.py` for each check, calls `compare_busbar_fit` over MCP, and displays the before-and-after results and raw tool JSON. Run `web_demo.py` for the browser interface. Codex uses `fit_server.py` directly for tool calls in its own interface.
+For later sessions, run `.venv/bin/python web_demo.py --open` from the project folder. Keep that Terminal session running while you use the site. If the browser tab doesn’t open, visit [the local demo](http://127.0.0.1:8000) on the same Mac.
 
-Press **Control+C** in Terminal to stop the website. If port 8000 is occupied, add `--port 8001` to the launch command.
+1. Choose **CR-4172** and click **Run fit check**.
+2. Check for **4 mm clearance in Rev B** and **1 mm overlap in Rev C**. The JSON shows `-1.0` mm and `interference` for Rev C.
+3. Use **Copy JSON** to copy the raw response from the `compare_busbar_fit` MCP tool.
 
-## 3. Run the same check with the AI agent
+Press **Control+C** in Terminal to stop the website.
+
+The demo uses synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
+
+![Simulated busbar fit showing 4 mm of clearance before the connector shift and 1 mm of overlap afterward](docs/images/busbar-fit-5mm.png)
+
+## Run the fit check in Terminal
+
+```bash
+python3.12 demo.py
+```
+
+## Run the same check with the AI agent
 
 From the project folder, install Codex if needed and register the MCP server once:
 
@@ -77,5 +76,7 @@ See the [production architecture](docs/production-architecture.md) for the AI ag
 
 ## Troubleshooting and tests
 
+- **The MCP server is running and there’s no website.** Codex uses `fit_server.py` for tool calls in its own interface. Launch the browser interface separately with `.venv/bin/python web_demo.py --open`. The website starts `fit_server.py` when you run a fit check.
+- **Port 8000 is occupied.** Run `.venv/bin/python web_demo.py --open --port 8001`. The server prints the address to open in your browser.
 - If Codex cannot find the tool, run `codex mcp list`, verify `busbar-fit` is listed, and start a new Codex session. If you moved the repo, remove the old registration with `codex mcp remove busbar-fit` and register it again from the new folder.
-- After installing the SDK in step 3, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
+- After installing the MCP dependency, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
