@@ -156,7 +156,7 @@ Use the same request from Summit. Copperline walks through the evidence with the
 
 | Step | What to show |
 | --- | --- |
-| **1. Customer request** | Select **CR-4172** and click **Run fit check**. |
+| **1. Customer request** | Select **CR-4172** and click **Run engineering change fit check**. |
 | **2. Design review** | Select **View 3Dverse 3D model** to compare Rev B’s 4 mm clearance with Rev C’s 1 mm overlap. **Copy JSON** shows the raw MCP result. |
 | **3. Design change** | Open the rack hardware and fit slider to see how a bracket position affects clearance. Engineering would validate and approve any revised production design. |
 | **4. Supply chain risk** | Open **Explore supplier traceability and delivery impact**. In this separate supplier case, Copperline traces busbar lot `BB-218-L17` to 12 Rev B racks using connector `CON-350`. Run intake and click **Apply sample disposition** to see the five deliveries at risk. |
@@ -210,7 +210,7 @@ uses synthetic geometry, and the exported scene uses OpenUSD.
 to the engineering document search, and 3Dverse to the browser visualization
 and OpenUSD export.
 
-## Run the fit check in Terminal
+## Run the engineering change fit check in Terminal
 
 ```bash
 python3.12 demo.py
