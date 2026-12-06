@@ -14,8 +14,6 @@ The demo follows that question through customer intake, engineering review, desi
 
 The **solid arrow** points to the connector’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo.
 
-### Rack hardware and fit slider
-
 **Simulated fit after the bracket move**
 
 ![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
