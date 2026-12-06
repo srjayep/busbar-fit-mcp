@@ -4,6 +4,26 @@ Can an existing busbar still fit after a rack design change moves the connector 
 
 [Launch the website](#run-the-local-website) to see the fit results and raw MCP JSON in your browser.
 
+## Engineering-to-supply-chain workflow
+
+```mermaid
+flowchart TD
+    A["Customer design change or supplier deviation"]
+    B["Intake and traceability · Identify affected parts, revisions, lots, and serials"]
+    C["Engineering validation · Check fit or review process and inspection evidence"]
+    D{"Engineering and quality disposition"}
+    E["Supply chain impact · Assess inventory, open orders, builds, and delivery dates"]
+    F["Collect missing evidence or reinspect"]
+    A --> B --> C --> D
+    D -->|Disposition recorded| E
+    D -->|More evidence needed| F
+    F --> C
+```
+
+The AI agent can gather evidence and call engineering and traceability tools through MCP. The fit tool calculates clearance or interference, and engineering and quality decide which units can proceed, need rework, or stay on hold.
+
+The [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) traces a sample lot to individual serial numbers and shows delivery risk after a sample disposition is applied. Connecting those decisions to live inventory, purchase orders, and build schedules is a production extension.
+
 ## Set up your Mac
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
