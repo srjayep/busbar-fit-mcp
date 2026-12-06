@@ -146,28 +146,7 @@ For later sessions, run `.venv/bin/python web_demo.py --open` from the project f
 
 Press **Control+C** in Terminal to stop the website.
 
-## Run the fit check in Terminal
-
-```bash
-python3.12 demo.py
-```
-
-## Rules and engineer review
-
-The demo rule flags **negative clearance** as interference, **0 to less than 0.5 mm** as insufficient clearance, and **0.5 mm or more** as a pass for this simulated section.
-
-In the proposed CADeo workflow, an engineer resolves missing or ambiguous assembly inputs before the check. Afterward, they review the CAD evidence and decide **reuse, redesign, or more testing**. The local demo uses sample data and has no approval screen.
-
-See the [production architecture](docs/production-architecture.md) for the AI agent, Azure, MCP, CADeo, PostgreSQL, Blob Storage or S3, and sign-off. The Mac demo runs without those cloud services or a CADeo license.
-
-## Troubleshooting and tests
-
-- **The MCP server is running and there’s no website.** Codex uses `fit_server.py` for tool calls in its own interface. Launch the browser interface separately with `.venv/bin/python web_demo.py --open`. The website starts `fit_server.py` when you run a fit check.
-- **Port 8000 is occupied.** Run `.venv/bin/python web_demo.py --open --port 8001`. The server prints the address to open in your browser.
-- If Codex cannot find the tool, run `codex mcp list`, verify `busbar-fit` is listed, and start a new Codex session. If you moved the repo, remove the old registration with `codex mcp remove busbar-fit` and register it again from the new folder.
-- After installing the MCP dependency, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
-
-## DesignVault and 3Dverse demo
+### DesignVault and 3Dverse demo
 
 ![Busbar Fit Demo showing the side-by-side 3D models, 4 mm clearance before, 1 mm overlap after, and the MCP JSON result](docs/images/designvault-3dverse-demo.webp)
 
@@ -195,7 +174,7 @@ Rotate the before and after models together and review the edge clearance or
 overlap, connector offset, busbar height, slot height and clearance requirement.
 The browser renders the same simulated geometry used by the OpenUSD download.
 
-### Live DesignVault document search
+#### Live DesignVault document search
 
 Set `DESIGNVAULT_MCP_URL` to your document search service's HTTPS MCP endpoint.
 Supply the full authorization header value through `DESIGNVAULT_AUTHORIZATION`.
@@ -210,6 +189,27 @@ uses synthetic geometry, and the exported scene uses OpenUSD.
 **Demo labels:** CADeo refers to the proposed CAD validation tool, DesignVault
 to the engineering document search, and 3Dverse to the browser visualization
 and OpenUSD export.
+
+## Run the fit check in Terminal
+
+```bash
+python3.12 demo.py
+```
+
+## Rules and engineer review
+
+The demo rule flags **negative clearance** as interference, **0 to less than 0.5 mm** as insufficient clearance, and **0.5 mm or more** as a pass for this simulated section.
+
+In the proposed CADeo workflow, an engineer resolves missing or ambiguous assembly inputs before the check. Afterward, they review the CAD evidence and decide **reuse, redesign, or more testing**. The local demo uses sample data and has no approval screen.
+
+See the [production architecture](docs/production-architecture.md) for the AI agent, Azure, MCP, CADeo, PostgreSQL, Blob Storage or S3, and sign-off. The Mac demo runs without those cloud services or a CADeo license.
+
+## Troubleshooting and tests
+
+- **The MCP server is running and there’s no website.** Codex uses `fit_server.py` for tool calls in its own interface. Launch the browser interface separately with `.venv/bin/python web_demo.py --open`. The website starts `fit_server.py` when you run a fit check.
+- **Port 8000 is occupied.** Run `.venv/bin/python web_demo.py --open --port 8001`. The server prints the address to open in your browser.
+- If Codex cannot find the tool, run `codex mcp list`, verify `busbar-fit` is listed, and start a new Codex session. If you moved the repo, remove the old registration with `codex mcp remove busbar-fit` and register it again from the new folder.
+- After installing the MCP dependency, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
 
 ## Supplier deviation and delivery impact demo
 
