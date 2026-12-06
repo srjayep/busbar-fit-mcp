@@ -124,6 +124,12 @@ Codex explains the **assembly, inventory, and shipment implications** and flags 
 
 ![Codex summarizes the simulated assembly, inventory, shipment, and engineering release implications for CR-4172](docs/images/codex-impact-analysis-light.webp)
 
+**Supply chain risk and purchase order details**
+
+Codex identifies the stock balances, open purchase order lines, supplier commitments, and build demand needed to quantify Friday’s risk. Actual stock and purchase order quantities are unverified in this run.
+
+![Codex identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-and-purchase-orders.webp)
+
 ## Rules and engineer review
 
 The demo rule flags **negative clearance** as interference, **0 to less than 0.5 mm** as insufficient clearance, and **0.5 mm or more** as a pass for this simulated section.
