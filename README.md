@@ -93,6 +93,8 @@ See the [production architecture](docs/production-architecture.md) for the AI ag
 
 ## Windchill and Omniverse demo
 
+![Busbar Fit Demo showing the side-by-side 3D models, 4 mm clearance before, 1 mm overlap after, and the MCP JSON result](docs/images/windchill-omniverse-demo.webp)
+
 Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
 and export both revisions in one OpenUSD scene. The default case uses simulated
 Windchill evidence and the same local fit calculation as the web demo. Rev B has
