@@ -62,7 +62,7 @@ The agent roles describe the workflow. Codex handles the fit-check conversation 
 
 The same handoff applies between plants. A rack assembly plant provides the revised design and build date, the components plant confirms what it has made, and Planning checks approved stock and incoming plant transfers.
 
-## How do you run this project on MacBook (strictly Mac)
+## How do you run this project on MacBook (Must run below you run any commands on Macbook)
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
 
