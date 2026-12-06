@@ -219,6 +219,26 @@ The MVP implements its rules directly in [fit.py](fit.py). In the proposed Creo 
 
 The MVP uses a **0.5 mm sample threshold**. A real threshold comes from the released requirements. The Creo worker, production rules for missing evidence, and sign-off workflow are proposed integrations.
 
+### Worked example: CR-4172 from rule result to engineer decision
+
+Look for these values in `compare_busbar_fit`, whether you run the local demo or ask Codex to call the tool.
+
+| Rack revision | Signed clearance | Rule output |
+|---|---:|---|
+| Rev B, original | +4.0 mm | `fits_section` |
+| Rev C, connector shifted across the opening by 5 mm | −1.0 mm | `interference` |
+
+The rule compares clearance with zero and the 0.5 mm sample minimum. A negative value means overlap. A value from zero up to the minimum means insufficient clearance. A value at or above the minimum passes the simulated section check.
+
+**What Codex reports:** “BB-218 Rev D has 4 mm of clearance in rack Rev B. In rack Rev C the simulated fit check reports 1 mm of overlap. Engineering disposition is pending.” Codex reads the tool output and explains the evidence.
+
+**Where the engineer acts in the proposed production workflow:**
+
+1. **Before the check:** If two part revisions match or a mounting reference is missing, confirm the exact assemblies and alignment before the Creo job runs.
+2. **After the check:** Review the part revisions and Creo evidence, confirm whether connector movement or an insertion-path check affects the result, then record **reuse**, **redesign**, or **more testing**.
+
+The local demo returns the rule result immediately. It has no interactive approval screen or persisted engineer decision. Those belong to the proposed Creo-backed workflow.
+
 ## Connect to real engineering systems later
 
 For the full proposed deployment, see the [production infrastructure and AI agent architecture](docs/production-architecture.md). It covers Azure hosting, Blob Storage or Amazon S3, PostgreSQL, the Creo job queue, identity, monitoring, and engineer sign-off.
