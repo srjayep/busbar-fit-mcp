@@ -1,0 +1,96 @@
+{
+  "case_id": "DEV-017",
+  "notice": "The supplier reports that a different manufacturing process was used on tail attachment fitting lot F-17.",
+  "part_number": "FIT-017",
+  "lot_id": "F-17",
+  "revision": "C",
+  "approved_process": "PROC-FIT-C",
+  "reported_process": "PROC-ALT-01",
+  "as_of": "2026-12-07",
+  "units": [
+    {
+      "serial": "FUS-001",
+      "fitting_lot": "F-17",
+      "inspection": "conforms",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-002",
+      "fitting_lot": "F-17",
+      "inspection": "conforms",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-003",
+      "fitting_lot": "F-17",
+      "inspection": "conforms",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-004",
+      "fitting_lot": "F-17",
+      "inspection": "conforms",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-005",
+      "fitting_lot": "F-17",
+      "inspection": "conforms",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-006",
+      "fitting_lot": "F-17",
+      "inspection": "rework_required",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": "2026-12-10"
+    },
+    {
+      "serial": "FUS-007",
+      "fitting_lot": "F-17",
+      "inspection": "rework_required",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": "2026-12-10"
+    },
+    {
+      "serial": "FUS-008",
+      "fitting_lot": "F-17",
+      "inspection": "rework_required",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": "2026-12-14"
+    },
+    {
+      "serial": "FUS-009",
+      "fitting_lot": "F-17",
+      "inspection": "rework_required",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": "2026-12-14"
+    },
+    {
+      "serial": "FUS-010",
+      "fitting_lot": "F-17",
+      "inspection": "pending",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-011",
+      "fitting_lot": "F-17",
+      "inspection": "pending",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    },
+    {
+      "serial": "FUS-012",
+      "fitting_lot": "F-17",
+      "inspection": "pending",
+      "scheduled_delivery": "2026-12-11",
+      "estimated_rework_complete": null
+    }
+  ]
+}

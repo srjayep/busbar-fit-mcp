@@ -149,3 +149,37 @@ calculation still uses the synthetic geometry. The exported scene opens
 directly in Kit and does not require a SceneLink deployment.
 
 [Windchill AI Assistant MCP documentation](https://support.ptc.com/help/windchill/ai_plugin/en/Windchill_Help_Center/document_vault/WCAIAssistAIPluginMCPServer.html)
+
+## Supplier deviation and delivery impact demo
+
+This synthetic case is inspired by a server or aerospace supplier deviation.
+Lot F-17 is linked to 12 fuselage serial numbers. The reported fitting process
+differs from the approved process, so engineering and quality review the
+inspection records. The busbar fit demo remains a separate geometry example.
+
+Run the intake and engineering stages through the local MCP server:
+
+```bash
+python supplier_deviation_demo.py
+```
+
+The report stops at `awaiting_engineering_and_quality_disposition`. To walk
+through the complete example, explicitly pass the recorded **sample** decision:
+
+```bash
+python supplier_deviation_demo.py --disposition fixtures/sample_disposition.json
+```
+
+The three stages trace affected serials, collect engineering evidence, and
+evaluate delivery impact. The sample clears **5** for delivery review, sends **4**
+to rework, and holds **3** pending inspection. Two rework estimates fall within
+the planned delivery date and still require reinspection. Two fall after it.
+
+Both commands run offline with deterministic MCP tools. For model-assisted
+summaries, install the optional `openai` Python package, set
+`OPENAI_API_KEY`, and add `--model YOUR_RESPONSES_MODEL_ID`. Each role-specific
+agent calls its scoped tool and summarizes the returned synthetic evidence.
+The Python runner binds the case and checks the disposition before calculating
+impact. The model summaries never become approval inputs.
+The sample reviewer names are demo inputs. A production system would retrieve
+approved dispositions from an authenticated quality workflow.

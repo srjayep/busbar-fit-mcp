@@ -1,0 +1,32 @@
+import json
+import unittest
+from pathlib import Path
+
+from supplier_deviation_demo import run_demo
+
+
+class SupplierDeviationTest(unittest.IsolatedAsyncioTestCase):
+    def disposition(self):
+        path = Path(__file__).resolve().parents[1] / "fixtures/sample_disposition.json"
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    async def test_workflow_pauses_before_assessing_delivery(self):
+        report = await run_demo("DEV-017")
+        self.assertEqual(report["status"], "awaiting_engineering_and_quality_disposition")
+        self.assertEqual(len(report["intake"]["evidence"]["serials"]), 12)
+        self.assertFalse(report["engineering"]["evidence"]["process_matches"])
+        self.assertNotIn("supply_chain", report)
+
+    async def test_complete_disposition_drives_delivery_risk(self):
+        report = await run_demo("DEV-017", self.disposition())
+        self.assertEqual(report["status"], "delivery_impact_assessed")
+        impact = report["supply_chain"]["evidence"]
+        self.assertEqual(impact["counts"], {"cleared": 5, "rework": 4, "hold": 3})
+        self.assertEqual(sum(unit["delivery_status"].startswith("at_risk") for unit in impact["units"]), 5)
+
+    async def test_pending_inspection_cannot_be_cleared(self):
+        disposition = self.disposition()
+        disposition["decisions"]["FUS-012"] = "cleared"
+        report = await run_demo("DEV-017", disposition)
+        self.assertEqual(report["status"], "tool_rejected_request")
+        self.assertNotIn("evidence", report["supply_chain"])

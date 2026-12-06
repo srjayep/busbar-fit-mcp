@@ -1,0 +1,22 @@
+{
+  "case_id": "DEV-017",
+  "source": "Synthetic example of a recorded engineering and quality decision",
+  "reviewers": {
+    "engineering": "Demo engineer",
+    "quality": "Demo quality reviewer"
+  },
+  "decisions": {
+    "FUS-001": "cleared",
+    "FUS-002": "cleared",
+    "FUS-003": "cleared",
+    "FUS-004": "cleared",
+    "FUS-005": "cleared",
+    "FUS-006": "rework",
+    "FUS-007": "rework",
+    "FUS-008": "rework",
+    "FUS-009": "rework",
+    "FUS-010": "hold",
+    "FUS-011": "hold",
+    "FUS-012": "hold"
+  }
+}

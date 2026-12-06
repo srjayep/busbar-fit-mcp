@@ -3,6 +3,7 @@
 from mcp.server.fastmcp import FastMCP
 
 import fit
+import supplier_deviation
 from integration_demo import run_integration
 
 server = FastMCP("busbar-fit")
@@ -36,6 +37,24 @@ def compare_busbar_fit(change_id: str, part_number: str) -> dict:
 async def export_busbar_fit_scene(change_id: str, part_number: str) -> dict:
     """Simulate Windchill evidence and export the fit cross section for Omniverse."""
     return await run_integration(change_id, part_number)
+
+
+@server.tool()
+def trace_supplier_lot(case_id: str) -> dict:
+    """Find the synthetic supplier notice and affected serials for DEV-017."""
+    return supplier_deviation.trace_lot(case_id)
+
+
+@server.tool()
+def review_supplier_deviation(case_id: str) -> dict:
+    """Compare the approved and reported processes and retrieve inspection evidence."""
+    return supplier_deviation.review_evidence(case_id)
+
+
+@server.tool()
+def assess_supplier_delivery(case_id: str, disposition: dict) -> dict:
+    """Assess delivery risk using an explicitly supplied demo disposition for all affected units."""
+    return supplier_deviation.delivery_impact(case_id, disposition)
 
 
 if __name__ == "__main__":

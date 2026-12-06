@@ -41,6 +41,7 @@ class MCPTest(unittest.IsolatedAsyncioTestCase):
                 {
                     "get_change_request", "get_released_part", "get_fit_workflow",
                     "compare_busbar_fit", "export_busbar_fit_scene",
+                    "trace_supplier_lot", "review_supplier_deviation", "assess_supplier_delivery",
                 },
             )
             response = await client.call_tool(
