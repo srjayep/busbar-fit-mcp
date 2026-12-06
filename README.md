@@ -1,6 +1,6 @@
 # Busbar Fit MCP
 
-Can the existing busbar still fit after a customer moves the connector by 5 mm? This Mac demo runs a simulated 2D fit check. Run it directly in Terminal or ask Codex to call it through MCP.
+Can an existing busbar still fit after a rack design change moves the connector by 5 mm? This Mac demo runs a simulated 2D fit check. Run it in your browser or Terminal, or ask Codex to call it through MCP.
 
 ## 1. Set up your Mac
 
@@ -26,9 +26,21 @@ python3.12 demo.py
 | Rev B, original | **4 mm clearance** |
 | Rev C, connector shifted 5 mm | **1 mm overlap**. The output shows `-1.0` mm and `interference`. |
 
-![ORv3 busbar and connector product images above the simulated 5 mm shift](docs/images/busbar-fit-5mm.png)
+The demo uses synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
 
-Hardware references: [Molex ORv3 busbar](https://www.molex.com/en-us/industries-applications/power-for-data-center) and [TE ORv3 connector](https://www.opencompute.org/products/653/te-connectivity-it-gear-input-connector). The shift is across the mating opening. The measurements are synthetic.
+![Simulated busbar fit showing 4 mm of clearance before the connector shift and 1 mm of overlap afterward](docs/images/busbar-fit-5mm.png)
+
+### Run the local website
+
+From the project folder, install the MCP dependency and start the web server:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python web_demo.py
+```
+
+Open [the local demo](http://127.0.0.1:8000), choose a change request, and click **Run fit check**. The website starts the local Busbar Fit MCP server for each check, calls `compare_busbar_fit` over stdio, and displays the before-and-after results and raw tool JSON. The website can run without a Codex login. Press **Control+C** in Terminal to stop it. If port 8000 is occupied, pass `--port 8001` and open the address printed in Terminal.
 
 ## 3. Run the same check with the AI agent
 

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Busbar Fit Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #183142;
+      --muted: #456171;
+      --line: #ccdbe0;
+      --teal: #006c63;
+      --red: #a72923;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: #edf3f5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .masthead { background: #122c3b; color: #fff; padding: 36px 0 40px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.055em; }
+    .masthead p { color: #bed3dc; margin-top: 8px; }
+    main { padding-block: 24px 36px; }
+    form, figure, .json { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    form { display: flex; gap: 16px; align-items: end; flex-wrap: wrap; padding: 20px; }
+    .field { flex: 1 1 220px; min-width: 0; }
+    label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 680; }
+    select, input, button { font: inherit; min-height: 42px; border-radius: 7px; }
+    select, input { width: 100%; border: 1px solid #9db2bc; color: var(--ink); background: white; padding: 8px 10px; }
+    button { cursor: pointer; background: var(--teal); color: white; border: 1px solid var(--teal); padding: 8px 16px; font-weight: 650; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #087ac0; outline-offset: 3px; }
+    .message { margin: 12px 0; color: var(--red); }
+    .report { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; margin-block: 20px; align-items: start; }
+    figure { margin: 0; padding: 10px; overflow: hidden; }
+    img { width: 100%; height: auto; display: block; border-radius: 7px; }
+    figcaption { color: var(--muted); font-size: .85rem; padding: 8px 5px 3px; }
+    .metrics { display: grid; gap: 12px; }
+    article { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; }
+    article[data-status="interference"] { border-left-color: var(--red); }
+    article[data-status="below_clearance_requirement"] { border-left-color: #9a6007; }
+    article h2 { font-size: .92rem; }
+    .value { font-size: 1.75rem; font-weight: 730; line-height: 1.25; margin-block: 4px; }
+    .status { font-size: .9rem; color: var(--muted); }
+    .json { overflow: hidden; }
+    .json-header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 16px; }
+    .json-header h2 { font-size: 1rem; }
+    #copy { color: var(--ink); background: #fff; border-color: #9db2bc; font-size: .85rem; min-height: 36px; }
+    pre { margin: 0; padding: 18px; background: #122c3b; color: #d6ece9; overflow: auto; max-height: 460px; tab-size: 2; font: .87rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    [hidden] { display: none !important; }
+    @media (max-width: 710px) {
+      .wrap { width: calc(100% - 28px); }
+      .masthead { padding: 25px 0; }
+      .report { grid-template-columns: minmax(0, 1fr); }
+      .metrics { grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      form button { flex: 1 0 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <h1>Busbar Fit Demo</h1>
+      <p>Compare clearance across rack revisions using simulated dimensions.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="fit-form">
+      <div class="field">
+        <label for="change">Change request</label>
+        <select id="change" name="change_id" required disabled></select>
+      </div>
+      <div class="field">
+        <label for="part">Busbar part number</label>
+        <input id="part" name="part_number" required spellcheck="false" disabled>
+      </div>
+      <button id="run" type="submit" disabled>Run fit check</button>
+    </form>
+    <p id="message" class="message" role="alert" hidden></p>
+    <div class="report">
+      <figure>
+        <img src="/fit-diagram.png" width="1760" height="768" alt="Example with 4 mm clearance in Rev B and 1 mm overlap after a 5 mm connector shift in Rev C">
+        <figcaption>Reference diagram for the 5 mm shift case (CR-4172).</figcaption>
+      </figure>
+      <section id="metrics" class="metrics" aria-label="Fit results" aria-live="polite" hidden></section>
+    </div>
+    <section class="json" aria-labelledby="json-title">
+      <div class="json-header">
+        <h2 id="json-title">MCP JSON result · <code>compare_busbar_fit</code></h2>
+        <button id="copy" type="button" disabled>Copy JSON</button>
+      </div>
+      <pre id="output" tabindex="0">Run a fit check to see its JSON response.</pre>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector("#fit-form");
+    const change = document.querySelector("#change");
+    const part = document.querySelector("#part");
+    const run = document.querySelector("#run");
+    const copy = document.querySelector("#copy");
+    const output = document.querySelector("#output");
+    const metrics = document.querySelector("#metrics");
+    const message = document.querySelector("#message");
+    const statusLabels = {
+      fits_section: "Fits simulated section",
+      interference: "Interference",
+      below_clearance_requirement: "Below clearance requirement"
+    };
+
+    async function requestJSON(url) {
+      const response = await fetch(url);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "The local server could not complete the request.");
+      return data;
+    }
+
+    function makeMetric(label, result) {
+      const card = document.createElement("article");
+      card.dataset.status = result.status;
+      const title = document.createElement("h2");
+      title.textContent = `${label} · Rev ${result.rack_revision}`;
+      const value = document.createElement("p");
+      value.className = "value";
+      const clearance = result.signed_edge_clearance_mm;
+      value.textContent = `${Math.abs(clearance).toLocaleString(undefined, {maximumFractionDigits: 3})} mm ${clearance < 0 ? "overlap" : "clearance"}`;
+      const status = document.createElement("p");
+      status.className = "status";
+      status.textContent = statusLabels[result.status] || result.status;
+      card.append(title, value, status);
+      return card;
+    }
+
+    function showError(error) {
+      message.textContent = error.message;
+      message.hidden = false;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const query = new URLSearchParams(new FormData(form));
+      change.disabled = part.disabled = run.disabled = copy.disabled = true;
+      copy.textContent = "Copy JSON";
+      message.hidden = metrics.hidden = true;
+      output.textContent = "Calling compare_busbar_fit through MCP…";
+      try {
+        const report = await requestJSON(`/api/fit?${query}`);
+        metrics.replaceChildren(makeMetric("Before", report.before), makeMetric("After", report.after));
+        metrics.hidden = false;
+        output.textContent = JSON.stringify(report, null, 2);
+        copy.disabled = false;
+      } catch (error) {
+        output.textContent = "No fit result returned.";
+        showError(error);
+      } finally {
+        change.disabled = part.disabled = run.disabled = false;
+      }
+    });
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(output.textContent);
+        copy.textContent = "Copied";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(output);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = "JSON selected";
+        output.focus();
+      }
+    });
+
+    async function loadCases() {
+      try {
+        const cases = await requestJSON("/api/cases");
+        for (const testCase of cases) {
+          const option = new Option(`${testCase.change_id} · ${testCase.summary}`, testCase.change_id);
+          option.dataset.part = testCase.part_number;
+          change.add(option);
+        }
+        if (!change.options.length) throw new Error("No demo cases are available.");
+        const setPart = () => { part.value = change.selectedOptions[0].dataset.part; };
+        setPart();
+        change.addEventListener("change", setPart);
+        change.disabled = part.disabled = run.disabled = false;
+      } catch (error) {
+        showError(error);
+      }
+    }
+
+    loadCases();
+  </script>
+</body>
+</html>
