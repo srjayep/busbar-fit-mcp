@@ -110,6 +110,16 @@ Look for the `compare_busbar_fit` MCP call in Codex's tool activity. Codex choos
 
 **Try another case:** Ask Codex to check `CR-4173`, or run `python3.12 demo.py CR-4173 BB-218`. The 1 mm shift leaves 3 mm of clearance.
 
+### Codex run evidence
+
+**Friday shipment question and fit-check details**
+
+![Codex compares rack revisions B and C for BB-218, showing 4 mm clearance before the move and 1 mm interference after](docs/images/codex-friday-shipment.webp)
+
+**Follow-up impact analysis**
+
+![Codex summarizes the simulated assembly, inventory, shipment, and engineering release implications for CR-4172](docs/images/codex-impact-analysis.webp)
+
 ## Rules and engineer review
 
 The demo rule flags **negative clearance** as interference, **0 to less than 0.5 mm** as insufficient clearance, and **0.5 mm or more** as a pass for this simulated section.
