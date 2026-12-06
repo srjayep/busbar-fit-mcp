@@ -37,9 +37,9 @@ For later sessions, run `.venv/bin/python web_demo.py --open` from the project f
 
 Press **Control+C** in Terminal to stop the website.
 
-The demo uses synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
+The diagram shows a rigid copper busbar pair and a dual-pole rack power connector. The demo checks one pole using synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
 
-![Simulated busbar fit showing 4 mm of clearance before the connector shift and 1 mm of overlap afterward](docs/images/busbar-fit-5mm.png)
+![Copper busbar pair and rack power connector, with a simulated single-pole section showing 4 mm of clearance before the shift and 1 mm of overlap afterward](docs/images/busbar-fit-5mm.png)
 
 ## Run the fit check in Terminal
 
