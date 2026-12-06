@@ -33,6 +33,8 @@ For later sessions, run `.venv/bin/python web_demo.py --open` from the project f
 2. Check for **4 mm clearance in Rev B** and **1 mm overlap in Rev C**. The JSON shows `-1.0` mm and `interference` for Rev C.
 3. Use **Copy JSON** to copy the raw response from the `compare_busbar_fit` MCP tool.
 
+![Busbar Fit Demo website showing 4 mm clearance in Rev B, 1 mm overlap in Rev C, and the MCP JSON output](docs/images/busbar-fit-web-demo.jpg)
+
 Press **Control+C** in Terminal to stop the website.
 
 The demo uses synthetic dimensions. The busbar stays fixed while the connector shifts 5 mm across its mating opening.
