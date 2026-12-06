@@ -111,9 +111,10 @@ Sign in to Codex if prompted. Enter Summit’s request at the **Codex prompt**:
 
 For a repeatable run, include change `CR-4172` and busbar `BB-218`. Look for `compare_busbar_fit` in Codex’s tool activity. The tool calculates fit, and the agent explains the evidence.
 
-1. **Design review.** Ask, “Which part and revisions did you check, and where is the interference?”
-2. **Design change.** Ask, “What should Summit validate if it wants to keep the existing busbar?”
-3. **Supply chain risk.** Ask, “What inventory, purchase order, and build details do we need before confirming shipment?”
+1. **Design review.** Ask, “we moved the connect bracket up 5mm. can you still ship the busbars for friday build?”
+2. **Design review.** Ask, "Can you provide more details?"
+3. **Design change.** Ask, “Provide impact analysis”
+4. **Supply chain risk.** Ask, “Give details of supply chain risk, stock and purchase order details”
 
 **Copperline’s response to Summit:** “The simulated Rev C fit check found **1 mm of interference** with the existing busbar. Engineering needs to approve a compatible configuration. Friday’s shipment remains unconfirmed until we verify eligible stock, incoming orders, and the build cutoff.”
 
