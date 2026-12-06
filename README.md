@@ -12,7 +12,7 @@ The demo checks that design change at the connector opening. In this simulated e
 2. **Run and explain the fit check.** The agent calls the automated check. The tool calculates the clearance, and the agent explains the result alongside the before-and-after geometry.
 3. **Give engineering and supply chain a shared answer.** Engineering and Quality decide whether parts can be used, reworked, or held. Procurement and Planning use that decision to assess shipment risk. A separate simulated supplier-deviation case shows how to trace a busbar lot to affected racks and delivery dates.
 
-[Run the local website](#run-the-local-website) · [See the Codex run evidence](#codex-run-evidence)
+[Run the AI agent](#run-the-same-check-with-the-ai-agent) · [See the AI agent run evidence](#codex-run-evidence)
 
 ### Real-world hardware
 
