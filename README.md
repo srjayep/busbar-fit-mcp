@@ -128,7 +128,7 @@ Codex explains the **assembly, inventory, and shipment implications** and flags 
 
 Codex identifies the stock balances, open purchase order lines, supplier commitments, and build demand needed to quantify Friday’s risk. Actual stock and purchase order quantities are unverified in this run.
 
-![Codex identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-and-purchase-orders.webp)
+![Codex identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-light.webp)
 
 ## Rules and engineer review
 
