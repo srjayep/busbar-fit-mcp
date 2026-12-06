@@ -20,6 +20,33 @@ The **solid arrow** points to the connector’s mating jaws. When the server sli
 
 The animation shows how the change takes the assembly from **4 mm of clearance** to **1 mm of interference**.
 
+## Engineering-to-supply-chain workflow
+
+```mermaid
+flowchart TD
+    A["1. Summit requests a fit check for the bracket change"]
+    B["2. Customer Engineering · Intake and Traceability Agent"]
+    C["3. Product Engineering · Engineering Validation Agent"]
+    D{"4. Design Engineering and Quality review the options"}
+    E["5. Supply Chain · Supply Chain Impact Agent"]
+    F["6. Copperline reports findings and delivery risk to Summit"]
+
+    A --> B --> C --> D
+    D -->|Check revised bracket or busbar| C
+    D -->|Record the disposition| E --> F
+```
+
+| Department | What happens |
+| --- | --- |
+| **Customer Engineering** | The Intake and Traceability Agent identifies change `CR-4172`, busbar `BB-218 Rev D`, and the rack revisions to compare. |
+| **Product Engineering** | The Engineering Validation Agent calls the MCP fit-check tool and explains where the housing overlaps the busbar. |
+| **Design Engineering and Quality** | Summit evaluates a bracket adjustment. Copperline evaluates whether the busbar can be reused or reworked. Engineering and Quality approve the configuration and record what can be used, reworked, or held. |
+| **Supply Chain** | The Supply Chain Impact Agent identifies the stock, open purchase orders, supplier commitments, and build cutoff that Procurement and Planning need to verify. Copperline uses that evidence to respond to Summit. |
+
+The agent roles describe the workflow. Codex handles the fit-check conversation in this walkthrough. The separate [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) uses sample lot, inspection, and delivery records to demonstrate the three stages. Live purchase order and inventory integration is a production extension.
+
+The same handoff applies between plants. A rack assembly plant provides the revised design and build date, the components plant confirms what it has made, and Planning checks approved stock and incoming plant transfers.
+
 ## How do you run this project on MacBook (strictly Mac)
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
@@ -54,33 +81,6 @@ python3.12 -m venv .venv
 
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
-
-## Engineering-to-supply-chain workflow
-
-```mermaid
-flowchart TD
-    A["1. Summit requests a fit check for the bracket change"]
-    B["2. Customer Engineering · Intake and Traceability Agent"]
-    C["3. Product Engineering · Engineering Validation Agent"]
-    D{"4. Design Engineering and Quality review the options"}
-    E["5. Supply Chain · Supply Chain Impact Agent"]
-    F["6. Copperline reports findings and delivery risk to Summit"]
-
-    A --> B --> C --> D
-    D -->|Check revised bracket or busbar| C
-    D -->|Record the disposition| E --> F
-```
-
-| Department | What happens |
-| --- | --- |
-| **Customer Engineering** | The Intake and Traceability Agent identifies change `CR-4172`, busbar `BB-218 Rev D`, and the rack revisions to compare. |
-| **Product Engineering** | The Engineering Validation Agent calls the MCP fit-check tool and explains where the housing overlaps the busbar. |
-| **Design Engineering and Quality** | Summit evaluates a bracket adjustment. Copperline evaluates whether the busbar can be reused or reworked. Engineering and Quality approve the configuration and record what can be used, reworked, or held. |
-| **Supply Chain** | The Supply Chain Impact Agent identifies the stock, open purchase orders, supplier commitments, and build cutoff that Procurement and Planning need to verify. Copperline uses that evidence to respond to Summit. |
-
-The agent roles describe the workflow. Codex handles the fit-check conversation in this walkthrough. The separate [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) uses sample lot, inspection, and delivery records to demonstrate the three stages. Live purchase order and inventory integration is a production extension.
-
-The same handoff applies between plants. A rack assembly plant provides the revised design and build date, the components plant confirms what it has made, and Planning checks approved stock and incoming plant transfers.
 
 ## Run the same check with the AI agent
 
