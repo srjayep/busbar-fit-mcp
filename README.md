@@ -1,5 +1,7 @@
 # Busbar Fit MCP
 
+**Human-in-the-loop agentic AI for engineering change review**
+
 ## Use case
 
 **Summit Rack Systems** builds server racks, and **Copperline Components** supplies the copper busbar and mating connector. Summit moves the connector bracket up **5 mm** to make room for cooling hardware. It asks Copperline, **“Can we still use the busbars we already ordered for Friday’s build?”** Both companies are fictional.
