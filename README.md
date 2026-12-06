@@ -131,9 +131,25 @@ codex mcp add busbar-fit -- "$PWD/.venv/bin/python" "$PWD/fit_server.py"
 codex mcp list
 ```
 
-Confirm `busbar-fit` appears in the list, then start a new session with `codex`. If prompted, sign in with your ChatGPT account that has Codex access. Enter:
+Confirm `busbar-fit` appears in the list. This setup registers the server for future Codex sessions, so you can skip it if the server is already registered.
 
-> Use the busbar-fit MCP tools. Look up change CR-4172, released part BB-218, and the fit workflow. Compare the previous and revised rack revisions and explain where the overlap appears. Cite the input revisions and label the result as a simulated 2D fit check.
+### 4. Invoke the AI agent in Codex
+
+`python3.12 demo.py` runs the Python calculation directly. To see the AI agent choose a tool and explain the result, start a **new Codex session** from the project directory:
+
+```bash
+codex
+```
+
+If prompted, sign in with a ChatGPT account that has Codex access. At the **Codex prompt**, paste:
+
+> Use the busbar-fit MCP tools to check whether busbar BB-218 still fits after change CR-4172. Look up the change and released part, call `compare_busbar_fit`, and report the before-and-after rack revisions, signed clearances, and fit statuses. List the tools you actually called and label the result as a simulated 2D fit check.
+
+**Verify it ran through the agent.** In Codex's tool activity, look for a call to `compare_busbar_fit` on the `busbar-fit` server with `CR-4172` and `BB-218`. The expected result is **4 mm clearance in rack Rev B** and **−1 mm signed clearance in rack Rev C**, meaning 1 mm of overlap. The tool activity shows that Codex called the server.
+
+Try a second prompt with `CR-4173` and the same busbar. The tool should report **3 mm clearance after the change**. This uses a different fixture and gives the agent a different result to explain.
+
+If you see no MCP call, exit Codex, run `codex mcp list` in Terminal, and start a new session after confirming `busbar-fit` appears. If the server is listed but still fails to launch, check the paths with `codex mcp get busbar-fit` and rerun the MCP test from step 3.
 
 #### What Codex gets from MCP
 
