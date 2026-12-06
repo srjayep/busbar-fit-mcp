@@ -10,11 +10,12 @@ The demo follows that question through customer intake, engineering review, desi
 
 [Run the AI agent](#run-the-same-check-with-the-ai-agent) · [See the AI agent run evidence](#codex-run-evidence) · [Run the local website](#run-the-local-website)
 
-### Real-world hardware
+### Illustrative rack hardware
 
-![Rack power connector and ORv3 test busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
+![AI-generated illustration of a rack power connector and a 48 V busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
 
-The **solid arrow** points to the connector’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo.
+The arrows point to the connector contacts and exposed copper busbar blades. As the server slides into the rack, the connector contacts mate with the blades. The fit simulation uses separate demo geometry.
+
 ### Rack hardware and fit slider
 
 ![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
