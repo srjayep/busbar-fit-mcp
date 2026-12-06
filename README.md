@@ -148,13 +148,18 @@ Press **Control+C** in Terminal to stop the website.
 
 ### DesignVault and 3Dverse demo
 
-[![Two demo cases in one image. The fit check and 3D comparison are above supplier traceability, engineering review, and delivery impact.](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
+The copper busbar carries power. The connector mates with it when the server slides into the rack. A **rack revision** identifies the design, and a **rack serial number** identifies an individual unit.
+
+- **Customer design change.** Moving the connector bracket 5 mm while busbar `BB-218 Rev D` stays fixed changes the simulated fit from **4 mm clearance on Rack Rev B** to **1 mm overlap on Rack Rev C**.
+- **Supplier deviation.** In a separate case, the agent traces busbar lot `BB-218-L17` to **12 individual Rev B racks** that use connector `CON-350`. Engineering and Quality review the inspection results, and the demo flags **five deliveries at risk** from late rework or pending inspection.
+
+[![Busbar fit check and supplier lot traceability through engineering review and delivery impact](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
 
 Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
 and export both revisions in one OpenUSD scene. The default case uses simulated
-DesignVault evidence and the same local fit calculation as the web demo. Rev B has
-4 mm of clearance and Rev C has 1 mm of overlap. The model uses simplified cross
-sections in millimeters. An engineer reviews the result before any release.
+DesignVault evidence and the same local fit calculation as the web demo. The
+model uses simplified cross-sections in millimeters. An engineer reviews the
+result before any release.
 
 The web demo offers **Download 3Dverse scene** after a fit check. MCP clients
 can call `export_busbar_fit_scene` for the report and USDA scene text.
