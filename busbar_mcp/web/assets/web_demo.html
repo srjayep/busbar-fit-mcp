@@ -174,9 +174,9 @@
         metrics.replaceChildren(makeMetric("Before", report.before), makeMetric("After", report.after));
         metrics.hidden = false;
         output.textContent = JSON.stringify(report, null, 2);
-        const sceneLink = document.getElementById("scene-download");
-        sceneLink.href = `/api/scene?${query}`;
-        sceneLink.hidden = false;
+        const sceneDownload = document.getElementById("scene-download");
+        sceneDownload.href = `/api/scene?${query}`;
+        sceneDownload.hidden = false;
         enableFitViewer(query);
         copy.disabled = false;
       } catch (error) {

@@ -13,15 +13,15 @@ from mcp.client.streamable_http import streamablehttp_client
 from busbar_mcp.engineering import fit
 
 
-async def search_windchill(query: str) -> dict:
+async def search_designvault(query: str) -> dict:
     """Search the configured DesignVault under its supplied identity."""
-    url = os.environ.get("DESIGNVAULT_MCP_URL", os.environ.get("WINDCHILL_MCP_URL", ""))
-    authorization = os.environ.get("DESIGNVAULT_AUTHORIZATION", os.environ.get("WINDCHILL_AUTHORIZATION", ""))
+    url = os.environ.get("DESIGNVAULT_MCP_URL", "")
+    authorization = os.environ.get("DESIGNVAULT_AUTHORIZATION", "")
     endpoint = urlsplit(url)
     if endpoint.scheme != "https" or not endpoint.hostname or endpoint.username is not None or not authorization:
         raise ValueError("Set an HTTPS DESIGNVAULT_MCP_URL and DESIGNVAULT_AUTHORIZATION.")
     headers = {"Authorization": authorization}
-    csrf = os.environ.get("DESIGNVAULT_XSRF_TOKEN", os.environ.get("WINDCHILL_XSRF_TOKEN"))
+    csrf = os.environ.get("DESIGNVAULT_XSRF_TOKEN")
     if csrf:
         headers.update({"X-XSRF-TOKEN": csrf, "Cookie": f"XSRF-TOKEN={csrf}"})
 
@@ -29,14 +29,22 @@ async def search_windchill(query: str) -> dict:
         async with streamablehttp_client(url, headers=headers) as (reader, writer, _):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
-                tool_name = os.environ.get("DESIGNVAULT_SEARCH_TOOL", "windchill_search_documents")
-                tool = next((item for item in (await session.list_tools()).tools if item.name == tool_name), None)
-                if tool is None:
-                    raise ValueError("DesignVault did not expose document search for this identity.")
-                query_field = os.environ.get("DESIGNVAULT_QUERY_FIELD", os.environ.get("WINDCHILL_QUERY_FIELD", "query"))
+                tool_name = os.environ.get("DESIGNVAULT_SEARCH_TOOL")
+                available_tools = (await session.list_tools()).tools
+                if tool_name:
+                    matches = [item for item in available_tools if item.name == tool_name]
+                else:
+                    matches = [
+                        item for item in available_tools
+                        if item.name == "search_documents" or item.name.endswith("_search_documents")
+                    ]
+                if len(matches) != 1:
+                    raise ValueError("Set DESIGNVAULT_SEARCH_TOOL to an advertised document search tool.")
+                tool, = matches
+                query_field = os.environ.get("DESIGNVAULT_QUERY_FIELD", "query")
                 if query_field not in tool.inputSchema.get("properties", {}):
                     raise ValueError("Set DESIGNVAULT_QUERY_FIELD to the search argument exposed by your server.")
-                result = await session.call_tool(tool_name, {query_field: query})
+                result = await session.call_tool(tool.name, {query_field: query})
                 if result.isError:
                     raise RuntimeError("DesignVault document search failed.")
                 return {
@@ -90,13 +98,13 @@ def build_scene(geometry: dict, report: dict) -> str:
     return scene + "}\n"
 
 
-async def run_integration(change_id: str, part_number: str, live_windchill: bool = False) -> dict:
+async def run_integration(change_id: str, part_number: str, live_designvault: bool = False) -> dict:
     report = fit.compare_fit(change_id, part_number)
     change = fit.get_change_request(change_id)
     part = fit.get_released_part(part_number)
-    report["windchill"] = (
-        await search_windchill(f"{change_id} {part_number} clearance requirement and design change")
-        if live_windchill else {
+    report["designvault"] = (
+        await search_designvault(f"{change_id} {part_number} clearance requirement and design change")
+        if live_designvault else {
             "source": "Simulated DesignVault evidence",
             "change_summary": change["summary"],
             "part_revision": part["revision"],
@@ -113,7 +121,6 @@ def main():
     parser.add_argument("part_number", nargs="?", default="BB-218")
     parser.add_argument("--scene", type=Path, default=Path("busbar-fit.usda"))
     parser.add_argument("--live-designvault", action="store_true")
-    parser.add_argument("--live-windchill", dest="live_designvault", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         result = asyncio.run(run_integration(args.change_id, args.part_number, args.live_designvault))

@@ -192,9 +192,9 @@ The browser renders the same simulated geometry used by the OpenUSD download.
 
 Set `DESIGNVAULT_MCP_URL` to your document search service's HTTPS MCP endpoint.
 Supply the full authorization header value through `DESIGNVAULT_AUTHORIZATION`.
-Set `DESIGNVAULT_XSRF_TOKEN` if your endpoint requires it. If needed, use
-`DESIGNVAULT_SEARCH_TOOL` and `DESIGNVAULT_QUERY_FIELD` to match the server's
-advertised tool and search argument.
+Set `DESIGNVAULT_XSRF_TOKEN` if your endpoint requires it. The connector discovers a single advertised tool named `search_documents` or
+ending in `_search_documents`. Set `DESIGNVAULT_SEARCH_TOOL` to choose a tool
+explicitly and `DESIGNVAULT_QUERY_FIELD` if its search argument differs from `query`.
 
 Run `python integration_demo.py --live-designvault --scene busbar-fit.usda`.
 Live search adds authorized document evidence to the report. The fit calculation
