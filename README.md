@@ -12,8 +12,6 @@ The demo follows that question through customer intake, engineering review, desi
 
 ### Illustrative rack hardware
 
-![AI-generated illustration of a rack power connector and a 48 V busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
-
 The arrows point to the connector contacts and exposed copper busbar blades. As the server slides into the rack, the connector contacts mate with the blades. The fit simulation uses separate demo geometry.
 
 ### Rack hardware and fit slider
