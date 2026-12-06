@@ -37,9 +37,9 @@ Press **Control+C** in Terminal to stop the website.
 
 ### Real-world hardware
 
-![Rack power connector mounted to a rigid copper busbar assembly](docs/images/rack-connector-and-busbar.jpg)
+![Amphenol BK350 connector and ORv3 test busbar with arrows marking the mating areas](docs/images/bk350-busbar-mating-points.webp)
 
-The long, flat copper strip is the rigid busbar. The black connector housing attaches near the center of the assembly. [Photo source](https://www.astronconnectivity.com/products/flex-center-with-side-rigid-busbar) · [Additional hardware reference](https://www.te.com/en/industries/data-centers-ai/applications/open-compute-project/ocp-power.html).
+The **solid arrow** points to the BK350’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo. Amphenol’s cross-section shows how they fit together. [Mating cross-section](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/gs-20-0865.pdf?utm_source=chatgpt.com#page=3)
 
 ### Simulated fit cross-section
 
