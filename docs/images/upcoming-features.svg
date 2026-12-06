@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 510" width="100%" role="img" aria-labelledby="title desc">
+<title id="title">Proposed Busbar Fit MCP roadmap</title>
+<desc id="desc">Customer emails, CAD drawings, and part photos feed a multimodal agent that uses Busbar Fit MCP. Evaluation and human engineering approval precede a business decision.</desc>
+<rect width="350" height="510" rx="10" fill="#fff"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle" fill="#172033">
+<rect x="5" y="8" width="110" height="37" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".12"/>
+<text x="60" y="31" font-size="11">Customer email</text>
+<rect x="120" y="8" width="110" height="37" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".12"/>
+<text x="175" y="31" font-size="11">CAD drawing</text>
+<rect x="235" y="8" width="110" height="37" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".12"/>
+<text x="290" y="31" font-size="11">Part photo</text>
+<path d="M60 45 V58 H290 V45 M175 45 V72" fill="none" stroke="#475569"/>
+<rect x="55" y="72" width="240" height="43" rx="6" stroke="#6366f1" fill="#6366f1" fill-opacity=".12"/>
+<text x="175" y="90" font-size="13" font-weight="700">Multimodal AI Agent</text>
+<text x="175" y="104" font-size="10">Interpret · Plan · Select tools</text>
+<path d="M175 115 V133" fill="none" stroke="#475569"/>
+<rect x="35" y="133" width="280" height="33" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".12"/>
+<text x="175" y="154" font-size="12" font-weight="700">Busbar Fit MCP</text>
+<path d="M175 166 V180 H88 V193 M175 180 H262 V193" fill="none" stroke="#475569"/>
+<rect x="5" y="193" width="165" height="43" rx="6" stroke="#76a926" fill="#76a926" fill-opacity=".12"/>
+<text x="87.5" y="210" font-size="11" font-weight="700">Engineering</text>
+<text x="87.5" y="225" font-size="10">Omniverse / CAD</text>
+<rect x="180" y="193" width="165" height="43" rx="6" stroke="#76a926" fill="#76a926" fill-opacity=".12"/>
+<text x="262.5" y="210" font-size="11" font-weight="700">Knowledge</text>
+<text x="262.5" y="225" font-size="10">Nemotron / RAG</text>
+<rect x="5" y="249" width="165" height="43" rx="6" stroke="#76a926" fill="#76a926" fill-opacity=".12"/>
+<text x="87.5" y="266" font-size="11" font-weight="700">Enterprise Data</text>
+<text x="87.5" y="281" font-size="10">Auto Ontology</text>
+<rect x="180" y="249" width="165" height="43" rx="6" stroke="#76a926" fill="#76a926" fill-opacity=".12"/>
+<text x="262.5" y="266" font-size="11" font-weight="700">Optimization</text>
+<text x="262.5" y="281" font-size="10">NVIDIA cuOpt</text>
+<rect x="5" y="305" width="165" height="43" rx="6" stroke="#76a926" fill="#76a926" fill-opacity=".12"/>
+<text x="87.5" y="322" font-size="11" font-weight="700">Physical Analysis</text>
+<text x="87.5" y="337" font-size="10">PhysicsNeMo</text>
+<rect x="180" y="305" width="165" height="43" rx="6" stroke="#76a926" fill="#76a926" fill-opacity=".12"/>
+<text x="262.5" y="322" font-size="11" font-weight="700">Visual Inspection</text>
+<text x="262.5" y="337" font-size="10">Cosmos Data Factory</text>
+<path d="M88 236 V249 M262 236 V249 M88 292 V305 M262 292 V305 M88 348 V361 H262 V348 M175 361 V375" fill="none" stroke="#475569"/>
+<rect x="40" y="375" width="270" height="35" rx="6" stroke="#0d9488" fill="#0d9488" fill-opacity=".12"/>
+<text x="175" y="397" font-size="12" font-weight="700">Agent Evaluation &amp; Governance</text>
+<path d="M175 410 V425" fill="none" stroke="#475569"/>
+<rect x="40" y="425" width="270" height="35" rx="6" stroke="#d97706" fill="#d97706" fill-opacity=".12"/>
+<text x="175" y="447" font-size="12" font-weight="700">Human Engineering Approval</text>
+<path d="M175 460 V477" fill="none" stroke="#475569"/>
+<text x="175" y="493" font-size="12" font-weight="700">Business Decision</text>
+</g>
+</svg>

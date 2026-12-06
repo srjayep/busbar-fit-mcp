@@ -337,6 +337,14 @@ per case as JSONL, with a pass count and per-field counts printed in Terminal. A
 runtime error returns a nonzero exit status. Use a small limit before running the full corpus because
 each scenario invokes Codex separately.
 
+## Upcoming features
+
+The roadmap proposes a multimodal agent that can review customer emails, CAD drawings, and part photos together. It would use Busbar Fit MCP to bring engineering and supply chain evidence into one review, with agent evaluation and human engineering approval before a business decision.
+
+The diagram shows candidate integrations for future development.
+
+<img src="docs/images/upcoming-features.svg" alt="Proposed workflow from customer emails, CAD drawings, and part photos through Busbar Fit MCP, agent evaluation, and human engineering approval" width="100%">
+
 ## License
 
 The original Busbar Fit MCP source code is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies, images, drawings, and other materials remain subject to their respective licenses or terms.
