@@ -14,6 +14,12 @@ The demo follows that question through customer intake, engineering review, desi
 
 The **solid arrow** points to the connector’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo.
 
+**Simulated fit after the bracket move**
+
+![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
+
+The animation shows how the change takes the assembly from **4 mm of clearance** to **1 mm of interference**.
+
 ## How do you run this project on MacBook (strictly Mac)
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
@@ -148,8 +154,6 @@ The website buttons run the demo tools through MCP. The Codex walkthrough shows 
 Press **Control+C** in Terminal to stop the website.
 
 ### Rack hardware and fit slider
-
-![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
 
 On the local demo website, choose **Explore the rack hardware and fit slider**.
 Use the hardware illustration to identify the connector and busbar, then move
