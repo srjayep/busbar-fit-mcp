@@ -119,6 +119,8 @@ The browser renders the same simulated geometry used by the OpenUSD download.
 
 ### BK350 hardware and fit slider
 
+![Looping BK350 fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/bk350-fit-animation.gif)
+
 On the local demo website, choose **Explore the BK350 hardware and fit slider**.
 Use the Amphenol connector image and OCP busbar drawing to identify the real
 parts, then move the simulated housing while the copper busbar stays fixed.
