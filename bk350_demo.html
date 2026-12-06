@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BK350 busbar fit demonstration</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#183142;font:16px system-ui}main{max-width:1050px;margin:auto;padding:24px}h1{font-size:clamp(1.9rem,5vw,3rem);margin:0}h2{font-size:1.15rem;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}article,section{background:#fff;border:1px solid #ccdbe0;border-radius:12px;padding:16px;margin-block:12px}a{color:#006c63}img{display:block;width:100%;height:165px;object-fit:contain}svg{width:100%;background:#edf3f5;border-radius:8px}button,input{font:inherit}button{padding:7px 10px;margin:4px;border:1px solid #006c63;border-radius:6px;color:#006c63;background:white}input{width:100%}.value{font-weight:750}.legend{font-size:.9rem}.housing{fill:#385873}.copper{fill:#bc622b}.measure{stroke-width:2}
+</style>
+<main>
+<a href="/">Back to Busbar Fit MCP demo</a>
+<h1>BK350 connector and busbar fit</h1>
+<div class="grid">
+<article>
+<h2>Amphenol ORv3 BK350 connector</h2>
+<img src="https://cdn.amphenol-cs.com/media/catalog/product/images/ocp-48v-barklip-bk350-01.png?auto=webp&amp;fit=cover&amp;format=png&amp;height=800&amp;width=640" alt="Amphenol product image of the BarKlip BK350 cable connector">
+<a href="https://www.amphenol-cs.com/product-series/ocp-48v-barklip-bk350.html">Open manufacturer product image</a>
+</article>
+<article>
+<h2>OCP ORv3 48 V busbar and cover</h2>
+<p>The engineering drawing shows the 48 V and return bars inside the protective cover.</p>
+<a href="https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/gs-20-0865.pdf#page=3">Open the dimensioned busbar drawing</a>
+<p><a href="https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf#page=10">Open OCP Figure 7</a></p>
+</article>
+</div>
+<section>
+<h2>Simulated vertical section through one connector opening</h2>
+<p>The busbar stays fixed as the housing moves up. The section uses a 2 mm blade and a 10 mm opening. These are demo inputs. The vendor visuals are hardware references.</p>
+<label for="offset">Connector lift <output id="lift">5 mm</output></label>
+<input id="offset" type="range" min="0" max="7" value="5" step=".25">
+<div><button data-lift="0">Original position</button><button data-lift="4">4 mm lift</button><button data-lift="5">5 mm lift</button></div>
+<div class="grid">
+<article><h2>Before</h2><p class="value">4 mm clearance</p><div id="before"></div></article>
+<article><h2>After</h2><p class="value" id="result" aria-live="polite"></p><div id="after"></div></article>
+</div>
+<p class="legend">Orange is the fixed busbar. Blue is the housing. The colored dimension shows the nearest edge gap or overlap. Both views use the same scale.</p>
+</section>
+</main>
+<script>
+const offset = document.querySelector("#offset");
+function draw(target, shift) {
+  const lower = 147 - shift * 10;
+  const blade = 107;
+  const gap = 4 - shift;
+  const color = gap < 0 ? "#b81931" : gap === 0 ? "#905600" : "#08744f";
+  const low = Math.min(blade, lower);
+  const high = Math.max(blade, lower);
+  document.querySelector(target).innerHTML = `<svg viewBox="0 -45 390 255" role="img" aria-label="Busbar stays fixed while the housing moves up ${shift} millimeters">
+    <path d="M12 97 H378" stroke="#83919b" stroke-dasharray="5 4"/>
+    <g transform="translate(0 ${-10 * shift})">
+      <path class="housing" d="M190 35 H340 V159 H190 V147 H328 V47 H190 Z"/>
+    </g>
+    <rect class="copper" x="22" y="87" width="235" height="20"/>
+    <path class="measure" stroke="${color}" d="M235 ${low} H249 M242 ${low} V${high} M235 ${high} H249"/>
+    <text x="22" y="181" fill="#183142" font-size="14">Fixed busbar · 2 mm blade</text>
+    <text x="22" y="201" fill="#183142" font-size="14">Connector opening · 10 mm</text>
+  </svg>`;
+}
+function update() {
+  const shift = Number(offset.value);
+  const gap = 4 - shift;
+  document.querySelector("#lift").textContent = `${shift} mm`;
+  document.querySelector("#result").textContent = gap < 0 ? `${-gap} mm overlap` :
+    gap === 0 ? "0 mm clearance · edges touch" : `${gap} mm clearance`;
+  draw("#after", shift);
+}
+document.querySelectorAll("[data-lift]").forEach(button => {
+  button.onclick = () => { offset.value = button.dataset.lift; update(); };
+});
+offset.oninput = update;
+draw("#before", 0);
+update();
+</script>
+</html>

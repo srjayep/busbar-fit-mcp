@@ -117,6 +117,26 @@ Rotate the before and after models together and review the edge clearance or
 overlap, connector offset, busbar height, slot height and clearance requirement.
 The browser renders the same simulated geometry used by the OpenUSD download.
 
+### BK350 hardware and fit slider
+
+On the local demo website, choose **Explore the BK350 hardware and fit slider**.
+Use the Amphenol connector image and OCP busbar drawing to identify the real
+parts, then move the simulated housing while the copper busbar stays fixed.
+
+| Connector lift | Simulated result |
+| --- | --- |
+| 0 mm | 4 mm clearance |
+| 4 mm | Edges touch |
+| 5 mm | 1 mm overlap |
+
+Return to the main demo and run **CR-4172** to see the 5 mm change reported
+through MCP. Select **View Omniverse 3D model** to inspect both revisions in
+3D. The slider uses the demo dimensions. A production fit check requires the
+released assembly geometry and tolerances.
+
+[Amphenol BK350 product image](https://www.amphenol-cs.com/product-series/ocp-48v-barklip-bk350.html) ·
+[OCP ORv3 busbar drawing](https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf#page=10)
+
 ### Live Windchill document search
 
 Enable PTC's Windchill AI Assistant MCP plugin for your account. Set

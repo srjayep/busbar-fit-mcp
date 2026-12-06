@@ -19,6 +19,7 @@ from fit import DEMO
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/bk350": (ROOT / "bk350_demo.html", "text/html; charset=utf-8"),
     "/fit-viewer.js": (ROOT / "fit_viewer.js", "text/javascript; charset=utf-8"),
     "/": (ROOT / "web_demo.html", "text/html; charset=utf-8"),
     "/fit-diagram.png": (ROOT / "docs/images/busbar-fit-5mm.png", "image/png"),
