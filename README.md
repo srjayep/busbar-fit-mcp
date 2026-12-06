@@ -24,6 +24,21 @@ The AI agent can gather evidence and call engineering and traceability tools thr
 
 The [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) traces a sample lot to individual serial numbers and shows delivery risk after a sample disposition is applied. Connecting those decisions to live inventory, purchase orders, and build schedules is a production extension.
 
+## Repository layout
+
+| Path | Responsibility |
+| --- | --- |
+| `busbar_mcp/agents/` | Runs the intake, engineering review, and supply chain impact stages. |
+| `busbar_mcp/mcp/` | Exposes engineering and supplier tools to MCP clients. |
+| `busbar_mcp/engineering/` | Calculates clearance and interference using deterministic rules. |
+| `busbar_mcp/supply_chain/` | Traces supplier lots and assesses delivery impact after disposition. |
+| `busbar_mcp/integrations/` | Connects to Windchill and exports or opens OpenUSD scenes. |
+| `busbar_mcp/web/` and `busbar_mcp/cli/` | Serve the browser demo and provide command-line entry points. |
+| `fixtures/` and `tests/` | Hold synthetic cases, sample decisions, and automated checks. |
+
+The root-level demo scripts forward to the package, so the commands below still work.
+You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
+
 ## Set up your Mac
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:

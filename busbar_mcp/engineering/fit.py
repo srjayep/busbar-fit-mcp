@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-FIXTURE_PATH = Path(__file__).resolve().parent / "fixtures" / "demo.json"
+FIXTURE_PATH = Path(__file__).resolve().parents[2] / "fixtures" / "demo.json"
 DEMO = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
 
 

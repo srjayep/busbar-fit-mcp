@@ -1,12 +1,3 @@
-"""Open a demo export from an Omniverse Kit application's Python environment."""
+"""Expose the original Omniverse Script Editor entry point."""
 
-from pathlib import Path
-
-import omni.usd
-
-
-async def open_demo(scene_path: str):
-    path = Path(scene_path).expanduser().resolve(strict=True)
-    opened, error = await omni.usd.get_context().open_stage_async(str(path))
-    if not opened:
-        raise RuntimeError(f"Omniverse could not open the busbar scene: {error}")
+from busbar_mcp.integrations.omniverse import open_demo as open_demo

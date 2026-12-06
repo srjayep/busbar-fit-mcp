@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from supplier_deviation_demo import run_demo
+from busbar_mcp.agents.supplier_deviation import run_demo
 
 
 class SupplierDeviationTest(unittest.IsolatedAsyncioTestCase):

@@ -6,7 +6,7 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from fit import compare_fit, evaluate_section
+from busbar_mcp.engineering.fit import compare_fit, evaluate_section
 
 
 class FitTest(unittest.TestCase):
