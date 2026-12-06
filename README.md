@@ -148,7 +148,7 @@ Press **Control+C** in Terminal to stop the website.
 
 ### DesignVault and 3Dverse demo
 
-![Busbar Fit Demo showing the side-by-side 3D models, 4 mm clearance before, 1 mm overlap after, and the MCP JSON result](docs/images/designvault-3dverse-demo.webp)
+[![Two demo cases in one image. The fit check and 3D comparison are above supplier traceability, engineering review, and delivery impact.](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
 
 Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
 and export both revisions in one OpenUSD scene. The default case uses simulated
