@@ -14,11 +14,28 @@ The demo follows that question through customer intake, engineering review, desi
 
 The **solid arrow** points to the connector’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo.
 
+### Rack hardware and fit slider
+
 **Simulated fit after the bracket move**
 
 ![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
 
 The animation shows how the change takes the assembly from **4 mm of clearance** to **1 mm of interference**.
+
+On the local demo website, choose **Explore the rack hardware and fit slider**.
+Use the hardware illustration to identify the connector and busbar, then move
+the simulated housing while the copper busbar stays fixed.
+
+| Connector lift | Simulated result |
+| --- | --- |
+| 0 mm | 4 mm clearance |
+| 4 mm | Edges touch |
+| 5 mm | 1 mm overlap |
+
+Return to the main demo and run **CR-4172** to see the 5 mm change reported
+through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
+3D. The slider uses the demo dimensions. A production fit check requires the
+released assembly geometry and tolerances.
 
 ## Engineering-to-supply-chain workflow
 
@@ -152,23 +169,6 @@ The website buttons run the demo tools through MCP. The Codex walkthrough shows 
 [![Busbar fit check and supplier lot traceability through engineering review and delivery impact](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
 
 Press **Control+C** in Terminal to stop the website.
-
-### Rack hardware and fit slider
-
-On the local demo website, choose **Explore the rack hardware and fit slider**.
-Use the hardware illustration to identify the connector and busbar, then move
-the simulated housing while the copper busbar stays fixed.
-
-| Connector lift | Simulated result |
-| --- | --- |
-| 0 mm | 4 mm clearance |
-| 4 mm | Edges touch |
-| 5 mm | 1 mm overlap |
-
-Return to the main demo and run **CR-4172** to see the 5 mm change reported
-through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
-3D. The slider uses the demo dimensions. A production fit check requires the
-released assembly geometry and tolerances.
 
 ### DesignVault and 3Dverse demo
 
