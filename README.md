@@ -1,8 +1,46 @@
 # Busbar Fit MCP
 
-Can an existing busbar still fit after a rack design change moves the connector by 5 mm? This Mac demo runs a simulated 2D fit check. Run it in your browser or Terminal, or ask Codex to call it through MCP.
+## Use case
 
-[Launch the website](#run-the-local-website) to see the fit results and raw MCP JSON in your browser.
+A customer moves a server-rack connector bracket **5 mm** to make room for cooling hardware. The busbar stays fixed, the supplier may already have cut the parts, and the next build is approaching. **Can the supplier still ship the existing busbars?**
+
+The demo checks that design change at the connector opening. In this simulated example, **4 mm of clearance becomes 1 mm of interference**.
+
+### How AI helps
+
+1. **Find the right engineering records.** The agent takes the customer's question in plain English and uses MCP tools to look up change `CR-4172`, busbar `BB-218`, and the baseline and proposed rack revisions.
+2. **Run and explain the fit check.** The agent calls the automated check. The tool calculates the clearance, and the agent explains the result alongside the before-and-after geometry.
+3. **Give engineering and supply chain a shared answer.** Engineering and Quality decide whether parts can be used, reworked, or held. Procurement and Planning use that decision to assess shipment risk. A separate simulated supplier-deviation case shows how to trace a busbar lot to affected racks and delivery dates.
+
+[Run the local website](#run-the-local-website) · [See the Codex run evidence](#codex-run-evidence)
+
+### Real-world hardware
+
+![Amphenol BK350 connector and ORv3 test busbar with arrows marking the mating areas](docs/images/bk350-busbar-mating-points.webp)
+
+The **solid arrow** points to the BK350’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo. Amphenol’s cross-section shows how they fit together. [Mating cross-section](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/gs-20-0865.pdf?utm_source=chatgpt.com#page=3)
+
+### BK350 hardware and fit slider
+
+![Looping BK350 fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/bk350-fit-animation.gif)
+
+On the local demo website, choose **Explore the BK350 hardware and fit slider**.
+Use the Amphenol connector image and OCP busbar drawing to identify the real
+parts, then move the simulated housing while the copper busbar stays fixed.
+
+| Connector lift | Simulated result |
+| --- | --- |
+| 0 mm | 4 mm clearance |
+| 4 mm | Edges touch |
+| 5 mm | 1 mm overlap |
+
+Return to the main demo and run **CR-4172** to see the 5 mm change reported
+through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
+3D. The slider uses the demo dimensions. A production fit check requires the
+released assembly geometry and tolerances.
+
+[Amphenol BK350 product image](https://www.amphenol-cs.com/product-series/ocp-48v-barklip-bk350.html) ·
+[OCP ORv3 busbar drawing](https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf#page=10)
 
 ## Engineering-to-supply-chain workflow
 
@@ -69,34 +107,6 @@ For later sessions, run `.venv/bin/python web_demo.py --open` from the project f
 3. Use **Copy JSON** to copy the raw response from the `compare_busbar_fit` MCP tool.
 
 Press **Control+C** in Terminal to stop the website.
-
-### Real-world hardware
-
-![Amphenol BK350 connector and ORv3 test busbar with arrows marking the mating areas](docs/images/bk350-busbar-mating-points.webp)
-
-The **solid arrow** points to the BK350’s mating jaws. When the server slides into the rack, those jaws slide over the exposed busbar blades. The **dashed arrow** marks the approximate mating side of the test busbar because the contact faces are hidden in this photo. Amphenol’s cross-section shows how they fit together. [Mating cross-section](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/gs-20-0865.pdf?utm_source=chatgpt.com#page=3)
-
-### BK350 hardware and fit slider
-
-![Looping BK350 fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/bk350-fit-animation.gif)
-
-On the local demo website, choose **Explore the BK350 hardware and fit slider**.
-Use the Amphenol connector image and OCP busbar drawing to identify the real
-parts, then move the simulated housing while the copper busbar stays fixed.
-
-| Connector lift | Simulated result |
-| --- | --- |
-| 0 mm | 4 mm clearance |
-| 4 mm | Edges touch |
-| 5 mm | 1 mm overlap |
-
-Return to the main demo and run **CR-4172** to see the 5 mm change reported
-through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
-3D. The slider uses the demo dimensions. A production fit check requires the
-released assembly geometry and tolerances.
-
-[Amphenol BK350 product image](https://www.amphenol-cs.com/product-series/ocp-48v-barklip-bk350.html) ·
-[OCP ORv3 busbar drawing](https://www.opencompute.org/documents/ocp-open-rack-v3-it-gear-input-connector-rev01-6-220929-pdf#page=10)
 
 ## Run the fit check in Terminal
 
