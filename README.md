@@ -333,6 +333,10 @@ per case as JSONL, with a pass count and per-field counts printed in Terminal. A
 runtime error returns a nonzero exit status. Use a small limit before running the full corpus because
 each scenario invokes Codex separately.
 
+## License
+
+The original Busbar Fit MCP source code is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies, images, drawings, and other materials remain subject to their respective licenses or terms.
+
 ## Contributing
 
 Pull requests are welcome to help turn this project into a **multimodal agent**.
