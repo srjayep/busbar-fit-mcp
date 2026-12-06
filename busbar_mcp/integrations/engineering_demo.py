@@ -14,14 +14,14 @@ from busbar_mcp.engineering import fit
 
 
 async def search_windchill(query: str) -> dict:
-    """Search the configured Windchill AI Assistant under its supplied identity."""
-    url = os.environ.get("WINDCHILL_MCP_URL", "")
-    authorization = os.environ.get("WINDCHILL_AUTHORIZATION", "")
+    """Search the configured DesignVault under its supplied identity."""
+    url = os.environ.get("DESIGNVAULT_MCP_URL", os.environ.get("WINDCHILL_MCP_URL", ""))
+    authorization = os.environ.get("DESIGNVAULT_AUTHORIZATION", os.environ.get("WINDCHILL_AUTHORIZATION", ""))
     endpoint = urlsplit(url)
     if endpoint.scheme != "https" or not endpoint.hostname or endpoint.username is not None or not authorization:
-        raise ValueError("Set an HTTPS WINDCHILL_MCP_URL and WINDCHILL_AUTHORIZATION.")
+        raise ValueError("Set an HTTPS DESIGNVAULT_MCP_URL and DESIGNVAULT_AUTHORIZATION.")
     headers = {"Authorization": authorization}
-    csrf = os.environ.get("WINDCHILL_XSRF_TOKEN")
+    csrf = os.environ.get("DESIGNVAULT_XSRF_TOKEN", os.environ.get("WINDCHILL_XSRF_TOKEN"))
     if csrf:
         headers.update({"X-XSRF-TOKEN": csrf, "Cookie": f"XSRF-TOKEN={csrf}"})
 
@@ -29,18 +29,18 @@ async def search_windchill(query: str) -> dict:
         async with streamablehttp_client(url, headers=headers) as (reader, writer, _):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
-                tool_name = "windchill_search_documents"
+                tool_name = os.environ.get("DESIGNVAULT_SEARCH_TOOL", "windchill_search_documents")
                 tool = next((item for item in (await session.list_tools()).tools if item.name == tool_name), None)
                 if tool is None:
-                    raise ValueError("Windchill did not expose document search for this identity.")
-                query_field = os.environ.get("WINDCHILL_QUERY_FIELD", "query")
+                    raise ValueError("DesignVault did not expose document search for this identity.")
+                query_field = os.environ.get("DESIGNVAULT_QUERY_FIELD", os.environ.get("WINDCHILL_QUERY_FIELD", "query"))
                 if query_field not in tool.inputSchema.get("properties", {}):
-                    raise ValueError("Set WINDCHILL_QUERY_FIELD to the search argument exposed by your server.")
+                    raise ValueError("Set DESIGNVAULT_QUERY_FIELD to the search argument exposed by your server.")
                 result = await session.call_tool(tool_name, {query_field: query})
                 if result.isError:
-                    raise RuntimeError("Windchill document search failed.")
+                    raise RuntimeError("DesignVault document search failed.")
                 return {
-                    "source": "Live Windchill AI Assistant document search",
+                    "source": "Live DesignVault document search",
                     "result": result.model_dump(mode="json", exclude_none=True),
                 }
 
@@ -97,7 +97,7 @@ async def run_integration(change_id: str, part_number: str, live_windchill: bool
     report["windchill"] = (
         await search_windchill(f"{change_id} {part_number} clearance requirement and design change")
         if live_windchill else {
-            "source": "Simulated Windchill evidence",
+            "source": "Simulated DesignVault evidence",
             "change_summary": change["summary"],
             "part_revision": part["revision"],
             "minimum_clearance_mm": report["workflow"]["minimum_edge_clearance_mm"],
@@ -112,10 +112,11 @@ def main():
     parser.add_argument("change_id", nargs="?", default="CR-4172")
     parser.add_argument("part_number", nargs="?", default="BB-218")
     parser.add_argument("--scene", type=Path, default=Path("busbar-fit.usda"))
-    parser.add_argument("--live-windchill", action="store_true")
+    parser.add_argument("--live-designvault", action="store_true")
+    parser.add_argument("--live-windchill", dest="live_designvault", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
-        result = asyncio.run(run_integration(args.change_id, args.part_number, args.live_windchill))
+        result = asyncio.run(run_integration(args.change_id, args.part_number, args.live_designvault))
         args.scene.write_text(result["openusd_scene"], encoding="utf-8")
     except (ValueError, OSError, RuntimeError, TimeoutError) as error:
         parser.error(str(error))

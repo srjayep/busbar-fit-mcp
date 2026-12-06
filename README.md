@@ -32,7 +32,7 @@ The [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) trac
 | `busbar_mcp/mcp/` | Exposes engineering and supplier tools to MCP clients. |
 | `busbar_mcp/engineering/` | Calculates clearance and interference using deterministic rules. |
 | `busbar_mcp/supply_chain/` | Traces supplier lots and assesses delivery impact after disposition. |
-| `busbar_mcp/integrations/` | Connects to Windchill and exports or opens OpenUSD scenes. |
+| `busbar_mcp/integrations/` | Connects to DesignVault and exports or opens OpenUSD scenes. |
 | `busbar_mcp/web/` and `busbar_mcp/cli/` | Serve the browser demo and provide command-line entry points. |
 | `fixtures/` and `tests/` | Hold synthetic cases, sample decisions, and automated checks. |
 
@@ -91,7 +91,7 @@ parts, then move the simulated housing while the copper busbar stays fixed.
 | 5 mm | 1 mm overlap |
 
 Return to the main demo and run **CR-4172** to see the 5 mm change reported
-through MCP. Select **View Omniverse 3D model** to inspect both revisions in
+through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
 3D. The slider uses the demo dimensions. A production fit check requires the
 released assembly geometry and tolerances.
 
@@ -149,9 +149,9 @@ Codex identifies the stock balances, open purchase order lines, supplier commitm
 
 The demo rule flags **negative clearance** as interference, **0 to less than 0.5 mm** as insufficient clearance, and **0.5 mm or more** as a pass for this simulated section.
 
-In the proposed Creo workflow, an engineer resolves missing or ambiguous assembly inputs before the check. Afterward, they review the CAD evidence and decide **reuse, redesign, or more testing**. The local demo uses sample data and has no approval screen.
+In the proposed CADeo workflow, an engineer resolves missing or ambiguous assembly inputs before the check. Afterward, they review the CAD evidence and decide **reuse, redesign, or more testing**. The local demo uses sample data and has no approval screen.
 
-See the [production architecture](docs/production-architecture.md) for the AI agent, Azure, MCP, Creo, PostgreSQL, Blob Storage or S3, and sign-off. The Mac demo runs without those cloud services or a Creo license.
+See the [production architecture](docs/production-architecture.md) for the AI agent, Azure, MCP, CADeo, PostgreSQL, Blob Storage or S3, and sign-off. The Mac demo runs without those cloud services or a CADeo license.
 
 ## Troubleshooting and tests
 
@@ -160,50 +160,49 @@ See the [production architecture](docs/production-architecture.md) for the AI ag
 - If Codex cannot find the tool, run `codex mcp list`, verify `busbar-fit` is listed, and start a new Codex session. If you moved the repo, remove the old registration with `codex mcp remove busbar-fit` and register it again from the new folder.
 - After installing the MCP dependency, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
 
-## Windchill and Omniverse demo
+## DesignVault and 3Dverse demo
 
-![Busbar Fit Demo showing the side-by-side 3D models, 4 mm clearance before, 1 mm overlap after, and the MCP JSON result](docs/images/windchill-omniverse-demo.webp)
+![Busbar Fit Demo showing the side-by-side 3D models, 4 mm clearance before, 1 mm overlap after, and the MCP JSON result](docs/images/designvault-3dverse-demo.webp)
 
 Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
 and export both revisions in one OpenUSD scene. The default case uses simulated
-Windchill evidence and the same local fit calculation as the web demo. Rev B has
+DesignVault evidence and the same local fit calculation as the web demo. Rev B has
 4 mm of clearance and Rev C has 1 mm of overlap. The model uses simplified cross
 sections in millimeters. An engineer reviews the result before any release.
 
-The web demo offers **Download Omniverse scene** after a fit check. MCP clients
+The web demo offers **Download 3Dverse scene** after a fit check. MCP clients
 can call `export_busbar_fit_scene` for the report and USDA scene text.
 
-Open the exported file in an Omniverse Kit application. To load it from Python,
-make `open_in_omniverse.py` importable in Kit and run this in its Script Editor:
+Open the exported file in an OpenUSD-compatible viewer. For a Kit-based
+viewer, make the project importable and run this in its Script Editor:
 
 ```python
 import asyncio
-from open_in_omniverse import open_demo
+from busbar_mcp.integrations.scene_viewer import open_demo
 
 asyncio.ensure_future(open_demo("/absolute/path/to/busbar-fit.usda"))
 ```
 
-After running a fit check in the website, select **View Omniverse 3D model**.
+After running a fit check in the website, select **View 3Dverse 3D model**.
 Rotate the before and after models together and review the edge clearance or
 overlap, connector offset, busbar height, slot height and clearance requirement.
 The browser renders the same simulated geometry used by the OpenUSD download.
 
-### Live Windchill document search
+### Live DesignVault document search
 
-Enable PTC's Windchill AI Assistant MCP plugin for your account. Set
-`WINDCHILL_MCP_URL` to its HTTPS MCP endpoint and supply
-`WINDCHILL_AUTHORIZATION` through your environment or secret manager. The latter
-is the full Authorization header value issued by your authentication setup.
-For deployments that require it, set `WINDCHILL_XSRF_TOKEN` as well. For SSO,
-use your PTC-supported client or proxy setup. If your tool schema names the
-search argument differently, set `WINDCHILL_QUERY_FIELD` to the advertised name.
+Set `DESIGNVAULT_MCP_URL` to your document search service's HTTPS MCP endpoint.
+Supply the full authorization header value through `DESIGNVAULT_AUTHORIZATION`.
+Set `DESIGNVAULT_XSRF_TOKEN` if your endpoint requires it. If needed, use
+`DESIGNVAULT_SEARCH_TOOL` and `DESIGNVAULT_QUERY_FIELD` to match the server's
+advertised tool and search argument.
 
-Run `python integration_demo.py --live-windchill --scene busbar-fit.usda`.
-Live search adds authorized document evidence to the report. The clearance
-calculation still uses the synthetic geometry. The exported scene opens
-directly in Kit and does not require a SceneLink deployment.
+Run `python integration_demo.py --live-designvault --scene busbar-fit.usda`.
+Live search adds authorized document evidence to the report. The fit calculation
+uses synthetic geometry, and the exported scene uses OpenUSD.
 
-[Windchill AI Assistant MCP documentation](https://support.ptc.com/help/windchill/ai_plugin/en/Windchill_Help_Center/document_vault/WCAIAssistAIPluginMCPServer.html)
+**Demo labels:** CADeo refers to the proposed CAD validation tool, DesignVault
+to the engineering document search, and 3Dverse to the browser visualization
+and OpenUSD export.
 
 ## Supplier deviation and delivery impact demo
 

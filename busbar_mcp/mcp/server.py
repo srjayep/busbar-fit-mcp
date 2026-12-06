@@ -35,7 +35,7 @@ def compare_busbar_fit(change_id: str, part_number: str) -> dict:
 
 @server.tool()
 async def export_busbar_fit_scene(change_id: str, part_number: str) -> dict:
-    """Simulate Windchill evidence and export the fit cross section for Omniverse."""
+    """Simulate DesignVault evidence and export the fit cross section for 3Dverse."""
     return await run_integration(change_id, part_number)
 
 

@@ -1,3 +1,3 @@
-"""Expose the original Omniverse Script Editor entry point."""
+"""Expose the original viewer Script Editor entry point."""
 
-from busbar_mcp.integrations.omniverse import open_demo as open_demo
+from busbar_mcp.integrations.scene_viewer import open_demo as open_demo

@@ -19,7 +19,7 @@ function resetFitViewer() {
   modelQuery = undefined;
   modelButton.hidden = downloadScene.hidden = modelPanel.hidden = modelContent.hidden = true;
   modelButton.setAttribute("aria-expanded", "false");
-  modelButton.textContent = "View Omniverse 3D model";
+  modelButton.textContent = "View 3Dverse 3D model";
 }
 
 function enableFitViewer(query) {
@@ -90,7 +90,7 @@ modelButton.addEventListener("click", async () => {
     modelRequest?.abort();
     modelPanel.hidden = true;
     modelButton.setAttribute("aria-expanded", "false");
-    modelButton.textContent = "View Omniverse 3D model";
+    modelButton.textContent = "View 3Dverse 3D model";
     return;
   }
 
