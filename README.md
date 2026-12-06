@@ -148,10 +148,11 @@ Press **Control+C** in Terminal to stop the website.
 
 ### DesignVault and 3Dverse demo
 
-The copper busbar carries power. The connector mates with it when the server slides into the rack. A **rack revision** identifies the design, and a **rack serial number** identifies an individual unit.
+**Copperline Components** and **Summit Rack Systems** are fictional companies. Copperline supplies the power busbar and connector. Summit assembles the racks. A rack revision identifies the design, and a rack serial number identifies an individual unit.
 
-- **Customer design change.** Moving the connector bracket 5 mm while busbar `BB-218 Rev D` stays fixed changes the simulated fit from **4 mm clearance on Rack Rev B** to **1 mm overlap on Rack Rev C**.
-- **Supplier deviation.** In a separate case, the agent traces busbar lot `BB-218-L17` to **12 individual Rev B racks** that use connector `CON-350`. Engineering and Quality review the inspection results, and the demo flags **five deliveries at risk** from late rework or pending inspection.
+- **Customer design change.** Summit raises the connector bracket 5 mm and asks whether it can still use the busbars ordered for Friday’s build. The AI agent identifies the part and revisions and calls the fit-check tool. With busbar `BB-218 Rev D` fixed, the simulated fit changes from **4 mm clearance on Rack Rev B** to **1 mm overlap on Rack Rev C**. Summit can check whether adjusting the bracket restores fit. Copperline can assess rework or replacement if the busbar needs to change.
+- **Supplier deviation.** Copperline reports using an alternate forming fixture on busbar lot `BB-218-L17`. The agent traces that lot to **12 individual Rev B racks** that use connector `CON-350`. Engineering and Quality review the inspections, and the demo flags **five deliveries at risk** from late rework or pending inspection.
+- **Two plants in one company.** The same handoff applies if Copperline’s Components Plant supplies its Rack Assembly Plant. Assembly provides the revised design and build date, Components confirms what it has made, and Planning checks whether approved inventory and incoming plant transfers can cover the build.
 
 [![Busbar fit check and supplier lot traceability through engineering review and delivery impact](docs/images/busbar-demo-continuation.webp)](docs/images/busbar-demo-continuation.webp)
 
