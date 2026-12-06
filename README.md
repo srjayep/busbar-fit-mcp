@@ -278,7 +278,7 @@ approved dispositions from an authenticated quality workflow.
 
 ## Synthetic engineering changes and agent evaluation
 
-![Proposed workflow from synthetic dataset generation through Busbar Fit MCP agent evaluation and human engineering review](docs/images/synthetic-dataset-workflow.svg)
+<img src="docs/images/synthetic-dataset-workflow.svg" alt="Proposed workflow from synthetic dataset generation through Busbar Fit MCP agent evaluation and human engineering review" width="100%">
 
 The diagram shows the proposed workflow. The repository includes 1,000 scenarios.
 
