@@ -19,6 +19,7 @@ from fit import DEMO
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/fit-viewer.js": (ROOT / "fit_viewer.js", "text/javascript; charset=utf-8"),
     "/": (ROOT / "web_demo.html", "text/html; charset=utf-8"),
     "/fit-diagram.png": (ROOT / "docs/images/busbar-fit-5mm.png", "image/png"),
 }
@@ -70,7 +71,7 @@ class DemoHandler(BaseHTTPRequestHandler):
                 {"change_id": change_id, "summary": case["summary"], "part_number": case["part_number"]}
                 for change_id, case in DEMO["changes"].items()
             ])
-        elif request.path in {"/api/fit", "/api/scene"}:
+        elif request.path in {"/api/fit", "/api/scene", "/api/model"}:
             query = parse_qs(request.query, keep_blank_values=True)
             try:
                 change_id, = query.get("change_id", [])
@@ -79,8 +80,7 @@ class DemoHandler(BaseHTTPRequestHandler):
                 self.send_json({"error": "Provide one change ID and one part number."}, HTTPStatus.BAD_REQUEST)
                 return
             try:
-                scene = request.path == "/api/scene"
-                tool = "export_busbar_fit_scene" if scene else "compare_busbar_fit"
+                tool = "compare_busbar_fit" if request.path == "/api/fit" else "export_busbar_fit_scene"
                 report = asyncio.run(call_fit_tool(change_id, part_number, tool))
             except FitToolError as error:
                 self.send_json({"error": str(error)}, HTTPStatus.BAD_REQUEST)
@@ -89,8 +89,10 @@ class DemoHandler(BaseHTTPRequestHandler):
                 self.log_error("Busbar Fit MCP request failed: %s", error)
                 self.send_json({"error": "The local MCP server could not complete the fit check."}, HTTPStatus.BAD_GATEWAY)
                 return
-            if scene:
+            if request.path == "/api/scene":
                 self.respond(HTTPStatus.OK, "application/octet-stream", report["openusd_scene"].encode("utf-8"))
+            elif request.path == "/api/model":
+                self.send_json({"report": report["report"], "geometry": report["geometry"]})
             else:
                 self.send_json(report)
         else:

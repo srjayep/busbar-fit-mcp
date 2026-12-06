@@ -56,22 +56,36 @@ def cube(name, position, size, color):
 """
 
 
-def build_scene(change: dict, part: dict, report: dict) -> str:
-    """Render the same cross section used by the fit calculation in millimeters."""
-    scene = '#usda 1.0\n(\n    defaultPrim = "BusbarFit"\n    metersPerUnit = 0.001\n    upAxis = "Y"\n)\n\ndef Xform "BusbarFit" {\n'
-    for label, x in (("Before", -18), ("After", 18)):
-        side = label.lower()
+def build_geometry(change: dict, part: dict) -> dict:
+    """Describe the fixture in millimeters for both the browser and OpenUSD."""
+    geometry = {}
+    for side in ("before", "after"):
         rack = change[side]
         center = rack["slot_centerline_mm"]
         half_slot = rack["slot_height_mm"] / 2
-        measurement = report[side]
-        scene += f'    def Xform "{label}" {{\n'
-        scene += f'        custom double signedClearanceMm = {measurement["signed_edge_clearance_mm"]}\n'
-        scene += cube("CopperBusbar", (x - 5, part["centerline_mm"], 0),
-                      (20, part["mating_edge_height_mm"], 6), (0.8, 0.36, 0.13))
+        boxes = [
+            ("CopperBusbar", (-5, part["centerline_mm"], 0),
+             (20, part["mating_edge_height_mm"], 6), (0.8, 0.36, 0.13)),
+        ]
         for wall, direction in (("LowerHousing", -1), ("UpperHousing", 1)):
-            scene += cube(wall, (x + 5, center + direction * (half_slot + 2), 0),
-                          (14, 4, 8), (0.25, 0.37, 0.5))
+            boxes.append((wall, (5, center + direction * (half_slot + 2), 0),
+                          (14, 4, 8), (0.25, 0.37, 0.5)))
+        geometry[side] = {
+            "boxes": boxes,
+            "busbar_height_mm": part["mating_edge_height_mm"],
+            "slot_height_mm": rack["slot_height_mm"],
+        }
+    return geometry
+
+
+def build_scene(geometry: dict, report: dict) -> str:
+    """Export the shared geometry as a side-by-side OpenUSD stage."""
+    scene = '#usda 1.0\n(\n    defaultPrim = "BusbarFit"\n    metersPerUnit = 0.001\n    upAxis = "Y"\n)\n\ndef Xform "BusbarFit" {\n'
+    for side, x in (("before", -18), ("after", 18)):
+        scene += f'    def Xform "{side.title()}" {{\n'
+        scene += f'        custom double signedClearanceMm = {report[side]["signed_edge_clearance_mm"]}\n'
+        for name, (cx, cy, cz), size, color in geometry[side]["boxes"]:
+            scene += cube(name, (x + cx, cy, cz), size, color)
         scene += "    }\n"
     return scene + "}\n"
 
@@ -89,7 +103,8 @@ async def run_integration(change_id: str, part_number: str, live_windchill: bool
             "minimum_clearance_mm": report["workflow"]["minimum_edge_clearance_mm"],
         }
     )
-    return {"report": report, "openusd_scene": build_scene(change, part, report)}
+    geometry = build_geometry(change, part)
+    return {"report": report, "geometry": geometry, "openusd_scene": build_scene(geometry, report)}
 
 
 def main():

@@ -112,6 +112,11 @@ from open_in_omniverse import open_demo
 asyncio.ensure_future(open_demo("/absolute/path/to/busbar-fit.usda"))
 ```
 
+After running a fit check in the website, select **View Omniverse 3D model**.
+Rotate the before and after models together and review the edge clearance or
+overlap, connector offset, busbar height, slot height and clearance requirement.
+The browser renders the same simulated geometry used by the OpenUSD download.
+
 ### Live Windchill document search
 
 Enable PTC's Windchill AI Assistant MCP plugin for your account. Set

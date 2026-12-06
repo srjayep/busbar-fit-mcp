@@ -58,6 +58,12 @@
       .metrics { grid-row: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       form button { flex: 1 0 100%; }
     }
+    .model-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 16px; }
+    .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+    .model-grid article { border: 1px solid #dbe3ec; padding: 14px; border-radius: 10px; }
+    .model-grid canvas { display: block; width: 100%; background: #edf3f8; border-radius: 8px; }
+    .model-grid h3, .model-grid p { margin-block: 8px; }
+    #model-panel { margin-block: 20px; }
   </style>
 </head>
 <body>
@@ -87,15 +93,29 @@
       </figure>
       <section id="metrics" class="metrics" aria-label="Fit results" aria-live="polite" hidden></section>
     </div>
+    <div class="model-controls">
+      <button id="show-model" type="button" aria-controls="model-panel" aria-expanded="false" hidden>View Omniverse 3D model</button>
+      <a id="scene-download" download="busbar-fit.usda" hidden>Download Omniverse scene</a>
+    </div>
+    <section id="model-panel" aria-labelledby="model-title" hidden>
+      <h2 id="model-title">Busbar and connector in 3D</h2>
+      <p id="model-status" role="status"></p>
+      <div id="model-content" hidden>
+        <p>Copper shows the busbar. Blue shows the connector housing. The measurement line marks the nearest edge.</p>
+        <label for="model-angle">Rotate both models</label>
+        <input id="model-angle" type="range" min="-75" max="75" value="24">
+        <div id="model-grid" class="model-grid"></div>
+      </div>
+    </section>
     <section class="json" aria-labelledby="json-title">
       <div class="json-header">
-        <a id="scene-download" download="busbar-fit.usda" hidden>Download Omniverse scene</a>
         <h2 id="json-title">MCP JSON result · <code>compare_busbar_fit</code></h2>
         <button id="copy" type="button" disabled>Copy JSON</button>
       </div>
       <pre id="output" tabindex="0">Run a fit check to see its JSON response.</pre>
     </section>
   </main>
+  <script src="/fit-viewer.js"></script>
   <script>
     const form = document.querySelector("#fit-form");
     const change = document.querySelector("#change");
@@ -144,6 +164,7 @@
       const query = new URLSearchParams(new FormData(form));
       change.disabled = part.disabled = run.disabled = copy.disabled = true;
       copy.textContent = "Copy JSON";
+      resetFitViewer();
       message.hidden = metrics.hidden = true;
       output.textContent = "Calling compare_busbar_fit through MCP…";
       try {
@@ -154,6 +175,7 @@
         const sceneLink = document.getElementById("scene-download");
         sceneLink.href = `/api/scene?${query}`;
         sceneLink.hidden = false;
+        enableFitViewer(query);
         copy.disabled = false;
       } catch (error) {
         document.getElementById("scene-download").hidden = true;
