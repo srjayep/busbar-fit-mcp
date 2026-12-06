@@ -206,10 +206,14 @@ and OpenUSD export.
 
 ## Supplier deviation and delivery impact demo
 
-This synthetic case is inspired by a server or aerospace supplier deviation.
-Lot F-17 is linked to 12 fuselage serial numbers. The reported fitting process
-differs from the approved process, so engineering and quality review the
-inspection records. The busbar fit demo remains a separate geometry example.
+In synthetic case `DEV-017`, a supplier uses an alternate forming fixture on
+`BB-218` Rev D busbars from lot `BB-218-L17`. The fixture may shift the mating
+edge that slides into demo connector `CON-350`. The affected lot is traced to
+12 Rev B racks, and engineering and quality review the simulated inspection
+results before assessing delivery impact.
+
+This scenario starts with a supplier process deviation. The separate fit check
+for `CR-4172` starts with a customer bracket change on rack Rev C.
 
 On the local website, choose **Explore supplier traceability and delivery impact**.
 Click **Run intake and traceability** to review the supplier notice, affected

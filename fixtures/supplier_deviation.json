@@ -1,96 +1,110 @@
 {
   "case_id": "DEV-017",
-  "notice": "The supplier reports that a different manufacturing process was used on tail attachment fitting lot F-17.",
-  "part_number": "FIT-017",
-  "lot_id": "F-17",
-  "revision": "C",
-  "approved_process": "PROC-FIT-C",
-  "reported_process": "PROC-ALT-01",
+  "notice": "The supplier reports using an alternate forming fixture on copper busbar lot BB-218-L17. The alternate fixture may shift the mating edge that slides into the CON-350 connector.",
+  "part_number": "BB-218",
+  "lot_id": "BB-218-L17",
+  "revision": "D",
+  "approved_process": "BB-FORM-D",
+  "reported_process": "BB-FORM-ALT",
   "as_of": "2026-12-07",
   "units": [
     {
-      "serial": "FUS-001",
-      "fitting_lot": "F-17",
+      "serial": "RACK-001",
       "inspection": "conforms",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-002",
-      "fitting_lot": "F-17",
+      "serial": "RACK-002",
       "inspection": "conforms",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-003",
-      "fitting_lot": "F-17",
+      "serial": "RACK-003",
       "inspection": "conforms",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-004",
-      "fitting_lot": "F-17",
+      "serial": "RACK-004",
       "inspection": "conforms",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-005",
-      "fitting_lot": "F-17",
+      "serial": "RACK-005",
       "inspection": "conforms",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-006",
-      "fitting_lot": "F-17",
+      "serial": "RACK-006",
       "inspection": "rework_required",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": "2026-12-10"
+      "estimated_rework_complete": "2026-12-10",
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-007",
-      "fitting_lot": "F-17",
+      "serial": "RACK-007",
       "inspection": "rework_required",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": "2026-12-10"
+      "estimated_rework_complete": "2026-12-10",
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-008",
-      "fitting_lot": "F-17",
+      "serial": "RACK-008",
       "inspection": "rework_required",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": "2026-12-14"
+      "estimated_rework_complete": "2026-12-14",
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-009",
-      "fitting_lot": "F-17",
+      "serial": "RACK-009",
       "inspection": "rework_required",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": "2026-12-14"
+      "estimated_rework_complete": "2026-12-14",
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-010",
-      "fitting_lot": "F-17",
+      "serial": "RACK-010",
       "inspection": "pending",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-011",
-      "fitting_lot": "F-17",
+      "serial": "RACK-011",
       "inspection": "pending",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     },
     {
-      "serial": "FUS-012",
-      "fitting_lot": "F-17",
+      "serial": "RACK-012",
       "inspection": "pending",
       "scheduled_delivery": "2026-12-11",
-      "estimated_rework_complete": null
+      "estimated_rework_complete": null,
+      "busbar_lot": "BB-218-L17",
+      "rack_revision": "B"
     }
-  ]
+  ],
+  "connector_part_number": "CON-350",
+  "rack_revision": "B"
 }

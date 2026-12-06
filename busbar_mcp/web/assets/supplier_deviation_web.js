@@ -53,10 +53,10 @@ traceButton.addEventListener("click", () => {
     const engineering = report.engineering.evidence;
     document.querySelector("#notice").textContent = trace.notice;
     document.querySelector("#trace-summary").textContent =
-      `${trace.case_id} · Lot ${trace.lot_id} · Part ${trace.part_number} · ${trace.serials.length} affected units`;
+      `${trace.case_id} · Lot ${trace.lot_id} · Busbar ${trace.part_number} Rev ${trace.busbar_revision} · ${trace.serials.length} affected racks`;
     fillRows("#trace-rows", engineering.units.map(unit => [unit.serial, labels[unit.inspection]]));
     document.querySelector("#process-summary").textContent =
-      `Revision ${engineering.revision}. Approved process ${engineering.approved_process}. Reported process ${engineering.reported_process}.`;
+      `Rack Rev ${engineering.rack_revision} uses connector ${engineering.connector_part_number}. Approved forming process ${engineering.approved_process}. Reported process ${engineering.reported_process}.`;
     intake.hidden = review.hidden = false;
     statusMessage.textContent = "Awaiting engineering and quality disposition.";
   });

@@ -22,7 +22,10 @@ def trace_lot(case_id: str) -> dict:
         "notice": case["notice"],
         "part_number": case["part_number"],
         "lot_id": case["lot_id"],
-        "serials": [unit["serial"] for unit in case["units"] if unit["fitting_lot"] == case["lot_id"]],
+        "busbar_revision": case["revision"],
+        "connector_part_number": case["connector_part_number"],
+        "rack_revision": case["rack_revision"],
+        "serials": [unit["serial"] for unit in case["units"] if unit["busbar_lot"] == case["lot_id"]],
     }
 
 
@@ -30,11 +33,14 @@ def review_evidence(case_id: str) -> dict:
     case = get_case(case_id)
     units = [
         {"serial": unit["serial"], "inspection": unit["inspection"]}
-        for unit in case["units"] if unit["fitting_lot"] == case["lot_id"]
+        for unit in case["units"] if unit["busbar_lot"] == case["lot_id"]
     ]
     return {
         "case_id": case_id,
         "revision": case["revision"],
+        "part_number": case["part_number"],
+        "connector_part_number": case["connector_part_number"],
+        "rack_revision": case["rack_revision"],
         "approved_process": case["approved_process"],
         "reported_process": case["reported_process"],
         "process_matches": case["approved_process"] == case["reported_process"],
@@ -54,7 +60,7 @@ def delivery_impact(case_id: str, disposition: dict) -> dict:
     ):
         raise ValueError("Engineering and quality reviewer names are required.")
 
-    units = [unit for unit in case["units"] if unit["fitting_lot"] == case["lot_id"]]
+    units = [unit for unit in case["units"] if unit["busbar_lot"] == case["lot_id"]]
     decisions = disposition.get("decisions")
     if not isinstance(decisions, dict) or set(decisions) != {unit["serial"] for unit in units}:
         raise ValueError("Provide one disposition for every affected serial number.")
@@ -78,6 +84,7 @@ def delivery_impact(case_id: str, disposition: dict) -> dict:
             status = "at_risk_rework_after_delivery_date"
         delivery.append({
             "serial": serial,
+            "rack_revision": unit["rack_revision"],
             "disposition": decision,
             "delivery_status": status,
             "scheduled_delivery": unit["scheduled_delivery"],

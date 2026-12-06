@@ -13,7 +13,13 @@ class SupplierDeviationTest(unittest.IsolatedAsyncioTestCase):
     async def test_workflow_pauses_before_assessing_delivery(self):
         report = await run_demo("DEV-017")
         self.assertEqual(report["status"], "awaiting_engineering_and_quality_disposition")
-        self.assertEqual(len(report["intake"]["evidence"]["serials"]), 12)
+        trace = report["intake"]["evidence"]
+        self.assertEqual(len(trace["serials"]), 12)
+        self.assertEqual(trace["part_number"], "BB-218")
+        self.assertEqual(trace["lot_id"], "BB-218-L17")
+        self.assertEqual(trace["connector_part_number"], "CON-350")
+        self.assertEqual(trace["rack_revision"], "B")
+        self.assertIn("RACK-012", trace["serials"])
         self.assertFalse(report["engineering"]["evidence"]["process_matches"])
         self.assertNotIn("supply_chain", report)
 
@@ -26,7 +32,7 @@ class SupplierDeviationTest(unittest.IsolatedAsyncioTestCase):
 
     async def test_pending_inspection_cannot_be_cleared(self):
         disposition = self.disposition()
-        disposition["decisions"]["FUS-012"] = "cleared"
+        disposition["decisions"]["RACK-012"] = "cleared"
         report = await run_demo("DEV-017", disposition)
         self.assertEqual(report["status"], "tool_rejected_request")
         self.assertNotIn("evidence", report["supply_chain"])

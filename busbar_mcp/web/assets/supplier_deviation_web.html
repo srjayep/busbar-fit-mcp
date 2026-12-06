@@ -27,7 +27,7 @@
   <main>
     <a href="/">Back to Busbar Fit Demo</a>
     <h1>Supplier deviation and delivery impact</h1>
-    <p>A simulated fitting process deviation traced from a supplier lot to individual fuselages and delivery dates.</p>
+    <p>Trace a simulated busbar forming deviation to the connector assemblies, rack serial numbers, and deliveries it may affect.</p>
     <button id="trace" type="button">Run intake and traceability</button>
     <p id="status" role="status"></p>
 
@@ -37,7 +37,7 @@
       <p id="trace-summary"></p>
       <div class="table-wrap">
         <table>
-          <caption>Affected units and inspection evidence</caption>
+          <caption>Affected racks and busbar-to-connector inspection evidence</caption>
           <thead><tr><th scope="col">Serial number</th><th scope="col">Inspection</th></tr></thead>
           <tbody id="trace-rows"></tbody>
         </table>
@@ -56,7 +56,7 @@
       <p id="impact-summary"></p>
       <div class="table-wrap">
         <table>
-          <caption>Delivery impact by serial number</caption>
+          <caption>Delivery impact by rack serial number</caption>
           <thead><tr><th scope="col">Serial number</th><th scope="col">Disposition</th><th scope="col">Scheduled delivery</th><th scope="col">Estimated rework complete</th><th scope="col">Delivery status</th></tr></thead>
           <tbody id="impact-rows"></tbody>
         </table>
