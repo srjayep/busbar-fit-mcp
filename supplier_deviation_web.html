@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supplier deviation and delivery impact</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #183142; background: #edf3f5; font: 16px system-ui, sans-serif; }
+    main { width: min(1060px, calc(100% - 32px)); margin: 28px auto; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-block: 14px 8px; }
+    h2 { font-size: 1.2rem; margin-top: 0; }
+    a { color: #006c63; }
+    section { padding: 18px; border: 1px solid #ccdbe0; border-radius: 12px; background: white; margin-block: 16px; }
+    button { font: inherit; font-weight: 650; background: #006c63; color: white; border: 0; padding: 10px 14px; border-radius: 7px; }
+    button:disabled { opacity: .55; }
+    :focus-visible { outline: 3px solid #087ac0; outline-offset: 3px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: 10px; border-bottom: 1px solid #ccdbe0; }
+    caption { text-align: left; font-weight: 650; padding-bottom: 8px; }
+    #status { min-height: 1.4em; }
+  </style>
+  <script src="/supplier-deviation.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="/">Back to Busbar Fit Demo</a>
+    <h1>Supplier deviation and delivery impact</h1>
+    <p>A simulated fitting process deviation traced from a supplier lot to individual fuselages and delivery dates.</p>
+    <button id="trace" type="button">Run intake and traceability</button>
+    <p id="status" role="status"></p>
+
+    <section id="intake" hidden>
+      <h2>Supplier intake and traceability</h2>
+      <p id="notice"></p>
+      <p id="trace-summary"></p>
+      <div class="table-wrap">
+        <table>
+          <caption>Affected units and inspection evidence</caption>
+          <thead><tr><th scope="col">Serial number</th><th scope="col">Inspection</th></tr></thead>
+          <tbody id="trace-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="review" hidden>
+      <h2>Engineering and quality review</h2>
+      <p id="process-summary"></p>
+      <p>Apply the recorded sample disposition to see the delivery impact.</p>
+      <button id="apply" type="button">Apply sample disposition</button>
+    </section>
+
+    <section id="impact" hidden>
+      <h2>Supply chain impact</h2>
+      <p id="impact-summary"></p>
+      <div class="table-wrap">
+        <table>
+          <caption>Delivery impact by serial number</caption>
+          <thead><tr><th scope="col">Serial number</th><th scope="col">Disposition</th><th scope="col">Scheduled delivery</th><th scope="col">Estimated rework complete</th><th scope="col">Delivery status</th></tr></thead>
+          <tbody id="impact-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

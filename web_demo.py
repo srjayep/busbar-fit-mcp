@@ -15,10 +15,13 @@ from mcp.client.stdio import stdio_client
 from mcp.types import TextContent
 
 from fit import DEMO
+from supplier_deviation_demo import run_demo as run_supplier_deviation
 
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {
+    "/supplier-deviation": (ROOT / "supplier_deviation_web.html", "text/html; charset=utf-8"),
+    "/supplier-deviation.js": (ROOT / "supplier_deviation_web.js", "text/javascript; charset=utf-8"),
     "/bk350": (ROOT / "bk350_demo.html", "text/html; charset=utf-8"),
     "/fit-viewer.js": (ROOT / "fit_viewer.js", "text/javascript; charset=utf-8"),
     "/": (ROOT / "web_demo.html", "text/html; charset=utf-8"),
@@ -62,11 +65,28 @@ class DemoHandler(BaseHTTPRequestHandler):
     def send_json(self, data, status=HTTPStatus.OK):
         self.respond(status, "application/json; charset=utf-8", json.dumps(data, indent=2).encode("utf-8"))
 
+    def show_supplier_deviation(self, include_impact):
+        try:
+            disposition = None
+            if include_impact:
+                path = ROOT / "fixtures" / "sample_disposition.json"
+                disposition = json.loads(path.read_text(encoding="utf-8"))
+            report = asyncio.run(asyncio.wait_for(run_supplier_deviation("DEV-017", disposition), 20))
+            if report["status"] == "tool_rejected_request":
+                raise RuntimeError("The MCP server rejected the supplier deviation fixture.")
+        except Exception as error:
+            self.log_error("Supplier deviation demo failed: %s", error)
+            self.send_json({"error": "The supplier deviation demo could not complete."}, HTTPStatus.BAD_GATEWAY)
+            return
+        self.send_json(report)
+
     def do_GET(self):
         request = urlsplit(self.path)
         if request.path in ASSETS:
             path, content_type = ASSETS[request.path]
             self.respond(HTTPStatus.OK, content_type, path.read_bytes())
+        elif request.path in {"/api/supplier-deviation", "/api/supplier-deviation/impact"}:
+            self.show_supplier_deviation(request.path.endswith("/impact"))
         elif request.path == "/api/cases":
             self.send_json([
                 {"change_id": change_id, "summary": case["summary"], "part_number": case["part_number"]}

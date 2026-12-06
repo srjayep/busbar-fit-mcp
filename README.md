@@ -157,6 +157,12 @@ Lot F-17 is linked to 12 fuselage serial numbers. The reported fitting process
 differs from the approved process, so engineering and quality review the
 inspection records. The busbar fit demo remains a separate geometry example.
 
+On the local website, choose **Explore supplier traceability and delivery impact**.
+Click **Run intake and traceability** to review the supplier notice, affected
+serial numbers, and inspection evidence. Then click **Apply sample disposition**
+to see delivery risk by serial number. The browser demo uses the same offline
+MCP stages as the CLI.
+
 Run the intake and engineering stages through the local MCP server:
 
 ```bash
