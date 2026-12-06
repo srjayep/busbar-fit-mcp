@@ -171,7 +171,7 @@ Press **Control+C** in Terminal to stop the website.
 
 ### DesignVault and 3Dverse demo
 
-Run `python integration_demo.py --scene busbar-fit.usda` to print the comparison
+Run `.venv/bin/python integration_demo.py --scene busbar-fit.usda` to print the comparison
 and export both revisions in one OpenUSD scene. The default case uses simulated
 DesignVault evidence and the same local fit calculation as the web demo. The
 model uses simplified cross-sections in millimeters. An engineer reviews the
@@ -203,7 +203,7 @@ Set `DESIGNVAULT_XSRF_TOKEN` if your endpoint requires it. The connector discove
 ending in `_search_documents`. Set `DESIGNVAULT_SEARCH_TOOL` to choose a tool
 explicitly and `DESIGNVAULT_QUERY_FIELD` if its search argument differs from `query`.
 
-Run `python integration_demo.py --live-designvault --scene busbar-fit.usda`.
+Run `.venv/bin/python integration_demo.py --live-designvault --scene busbar-fit.usda`.
 Live search adds authorized document evidence to the report. The fit calculation
 uses synthetic geometry, and the exported scene uses OpenUSD.
 
@@ -214,7 +214,7 @@ and OpenUSD export.
 ## Run the engineering change fit check in Terminal
 
 ```bash
-python3.12 demo.py
+.venv/bin/python demo.py
 ```
 
 ## Rules and engineer review
@@ -252,14 +252,14 @@ MCP stages as the CLI.
 Run the intake and engineering stages through the local MCP server:
 
 ```bash
-python supplier_deviation_demo.py
+.venv/bin/python supplier_deviation_demo.py
 ```
 
 The report stops at `awaiting_engineering_and_quality_disposition`. To walk
 through the complete example, explicitly pass the recorded **sample** decision:
 
 ```bash
-python supplier_deviation_demo.py --disposition fixtures/sample_disposition.json
+.venv/bin/python supplier_deviation_demo.py --disposition fixtures/sample_disposition.json
 ```
 
 The three stages trace affected serials, collect engineering evidence, and
