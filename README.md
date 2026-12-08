@@ -1,41 +1,23 @@
 # Busbar Fit MCP
 
-**Human-in-the-loop agentic AI for engineering change review**
+**Can a 5 mm design change put Friday’s shipment at risk?**
 
-## Use case
+A rack maker moves a connector bracket to make room for cooling hardware. Its supplier has already taken the order for the copper busbars. Can the supplier still ship those parts for Friday’s build?
 
-**Summit Rack Systems** builds server racks, and **Copperline Components** supplies the copper busbar and mating connector. Summit moves the connector bracket up **5 mm** to make room for cooling hardware. It asks Copperline, **“Can we still use the busbars we already ordered for Friday’s build?”** Both companies are fictional.
+In this fictional demo, the original design leaves **4 mm of clearance**. After the bracket moves, the parts **overlap by 1 mm**. That puts Friday’s build at risk and gives both teams a clear next step.
 
-The demo follows that question through customer intake, engineering review, design change, and supply chain risk. The simulated fit check shows **4 mm of clearance on Rack Rev B** and **1 mm of interference on Rack Rev C**.
+- **Engineering and Quality** review whether the bracket or busbar can be adjusted and approve a configuration that fits.
+- **Supply Chain** checks whether approved parts are in stock or can arrive in time for the build.
 
-[Run the AI agent](#run-the-same-check-with-the-ai-agent) · [See the AI agent run evidence](#codex-run-evidence) · [Run the local website](#run-the-local-website)
+Busbar Fit MCP shows how an AI assistant can bring the fit result and shipment risk into one review. Engineering and Quality make the approval decision.
 
-### Illustrative rack hardware
+[See the AI agent demo](#run-the-ai-agent) · [Explore the visual demo](#run-the-local-website)
 
-![AI-generated illustration of a rack power connector and a 48 V busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
+## How it works
 
-The arrows point to the connector contacts and exposed copper busbar blades. As the server slides into the rack, the connector contacts mate with the blades. The fit simulation uses separate demo geometry.
+The AI agent identifies the affected part and rack revisions and calls the fit-check tool through MCP. The tool calculates clearance using fixed engineering rules. The workflow then shows how the result informs a supply chain review.
 
-### Rack hardware and fit slider
-
-![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
-
-On the local demo website, choose **Explore the rack hardware and fit slider**.
-Use the hardware illustration to identify the connector and busbar, then move
-the simulated housing while the copper busbar stays fixed.
-
-| Connector lift | Simulated result |
-| --- | --- |
-| 0 mm | 4 mm clearance |
-| 4 mm | Edges touch |
-| 5 mm | 1 mm overlap |
-
-Return to the main demo and run **CR-4172** to see the 5 mm change reported
-through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
-3D. The slider uses the demo dimensions. A production fit check requires the
-released assembly geometry and tolerances.
-
-## Engineering-to-supply-chain workflow
+### Engineering-to-supply-chain workflow
 
 ```mermaid
 flowchart TD
@@ -61,6 +43,31 @@ flowchart TD
 The agent roles describe the workflow. Codex handles the fit-check conversation in this walkthrough. The separate [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) uses sample lot, inspection, and delivery records to demonstrate the three stages. Live purchase order and inventory integration is a production extension.
 
 The same handoff applies between plants. A rack assembly plant provides the revised design and build date, the components plant confirms what it has made, and Planning checks approved stock and incoming plant transfers.
+
+### Illustrative rack hardware
+
+![AI-generated illustration of a rack power connector and a 48 V busbar with arrows marking the mating areas](docs/images/rack-connector-mating-points.webp)
+
+The arrows point to the connector contacts and exposed copper busbar blades. As the server slides into the rack, the connector contacts mate with the blades. The fit simulation uses separate demo geometry.
+
+### Rack hardware and fit slider
+
+![Looping busbar fit simulation showing 4 mm of initial clearance, contact after a 4 mm lift, and 1 mm of overlap after a 5 mm lift](docs/images/busbar-fit-animation.gif)
+
+On the local demo website, choose **Explore the rack hardware and fit slider**.
+Use the hardware illustration to identify the connector and busbar, then move
+the simulated housing while the copper busbar stays fixed.
+
+| Connector lift | Simulated result |
+| --- | --- |
+| 0 mm | 4 mm clearance |
+| 4 mm | Edges touch |
+| 5 mm | 1 mm overlap |
+
+Return to the main demo and run **CR-4172** to see the 5 mm change reported
+through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
+3D. The slider uses the demo dimensions. A production fit check requires the
+released assembly geometry and tolerances.
 
 ## How do you run this project on MacBook (Complete the following setup steps before running any project commands on your MacBook.)
 
