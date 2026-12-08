@@ -17,7 +17,9 @@ Busbar Fit MCP shows how an AI assistant can bring the fit result and shipment r
 
 The AI agent identifies the affected part and rack revisions and calls the fit-check tool through MCP. The tool calculates clearance using fixed engineering rules. The workflow then shows how the result informs a supply chain review.
 
-### Engineering-to-supply-chain workflow
+<a name="engineering-to-supply-chain-workflow"></a>
+<details>
+<summary><strong>Engineering-to-supply-chain workflow</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -43,6 +45,8 @@ flowchart TD
 The agent roles describe the workflow. Codex handles the fit-check conversation in this walkthrough. The separate [supplier deviation demo](#supplier-deviation-and-delivery-impact-demo) uses sample lot, inspection, and delivery records to demonstrate the three stages. Live purchase order and inventory integration is a production extension.
 
 The same handoff applies between plants. A rack assembly plant provides the revised design and build date, the components plant confirms what it has made, and Planning checks approved stock and incoming plant transfers.
+
+</details>
 
 ### Illustrative rack hardware
 
