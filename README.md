@@ -69,7 +69,9 @@ through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
 3D. The slider uses the demo dimensions. A production fit check requires the
 released assembly geometry and tolerances.
 
-## Complete the following setup steps before running the project on your MacBook.
+<a name="complete-the-following-setup-steps-before-running-the-project-on-your-macbook"></a>
+<details>
+<summary><strong>Complete the following setup steps before running the project on your MacBook.</strong></summary>
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
 
@@ -103,6 +105,8 @@ python3.12 -m venv .venv
 
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
+
+</details>
 
 <a name="run-the-ai-agent"></a>
 <details>
