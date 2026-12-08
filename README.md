@@ -69,7 +69,7 @@ through MCP. Select **View 3Dverse 3D model** to inspect both revisions in
 3D. The slider uses the demo dimensions. A production fit check requires the
 released assembly geometry and tolerances.
 
-## How do you run this project on MacBook (Complete the following setup steps before running any project commands on your MacBook.)
+## Complete the following setup steps before running the project on your MacBook.
 
 If Git is missing, run `xcode-select --install`. Install [Homebrew](https://brew.sh/) if needed, then open Terminal:
 
@@ -104,7 +104,9 @@ python3.12 -m venv .venv
 The root-level demo scripts forward to the package, so the commands below still work.
 You can also launch the MCP server with `python -m busbar_mcp.mcp.server`.
 
-## Run the AI agent
+<a name="run-the-ai-agent"></a>
+<details>
+<summary><strong>Run the AI agent</strong></summary>
 
 From the project folder, install Codex if needed and register the MCP server once:
 
@@ -150,7 +152,11 @@ AI agent identifies the stock balances, open purchase order lines, supplier comm
 
 ![AI agent identifies supply chain risk, missing stock and purchase order details, and recovery options for the Friday Rev C build](docs/images/codex-supply-chain-risk-light.webp)
 
-## Run the local website
+</details>
+
+<a name="run-the-local-website"></a>
+<details>
+<summary><strong>Run the local website</strong></summary>
 
 From the `busbar-fit-mcp` folder, launch the website using the MacBook setup above.
 
@@ -218,13 +224,21 @@ uses synthetic geometry, and the exported scene uses OpenUSD.
 to the engineering document search, and 3Dverse to the browser visualization
 and OpenUSD export.
 
-## Run the engineering change fit check in Terminal
+</details>
+
+<a name="run-the-engineering-change-fit-check-in-terminal"></a>
+<details>
+<summary><strong>Run the engineering change fit check in Terminal</strong></summary>
 
 ```bash
 .venv/bin/python demo.py
 ```
 
-## Rules and engineer review
+</details>
+
+<a name="rules-and-engineer-review"></a>
+<details>
+<summary><strong>Rules and engineer review</strong></summary>
 
 The demo rule flags **negative clearance** as interference, **0 to less than 0.5 mm** as insufficient clearance, and **0.5 mm or more** as a pass for this simulated section.
 
@@ -232,14 +246,22 @@ In the proposed CADeo workflow, an engineer resolves missing or ambiguous assemb
 
 See the [production architecture](docs/production-architecture.md) for the AI agent, Azure, MCP, CADeo, PostgreSQL, Blob Storage or S3, and sign-off. The Mac demo runs without those cloud services or a CADeo license.
 
-## Troubleshooting and tests
+</details>
+
+<a name="troubleshooting-and-tests"></a>
+<details>
+<summary><strong>Troubleshooting and tests</strong></summary>
 
 - **The MCP server is running and there’s no website.** Codex uses `fit_server.py` for tool calls in its own interface. Launch the browser interface separately with `.venv/bin/python web_demo.py --open`. The website starts `fit_server.py` when you run a fit check.
 - **Port 8000 is occupied.** Run `.venv/bin/python web_demo.py --open --port 8001`. The server prints the address to open in your browser.
 - If Codex cannot find the tool, run `codex mcp list`, verify `busbar-fit` is listed, and start a new Codex session. If you moved the repo, remove the old registration with `codex mcp remove busbar-fit` and register it again from the new folder.
 - After installing the MCP dependency, run `.venv/bin/python -m unittest discover -s tests -v` to test the fit rules and MCP connection.
 
-## Supplier deviation and delivery impact demo
+</details>
+
+<a name="supplier-deviation-and-delivery-impact-demo"></a>
+<details>
+<summary><strong>Supplier deviation and delivery impact demo</strong></summary>
 
 In synthetic case `DEV-017`, a supplier uses an alternate forming fixture on
 `BB-218` Rev D busbars from lot `BB-218-L17`. The fixture may shift the mating
@@ -283,7 +305,11 @@ impact. The model summaries never become approval inputs.
 The sample reviewer names are demo inputs. A production system would retrieve
 approved dispositions from an authenticated quality workflow.
 
-## Synthetic engineering changes and agent evaluation
+</details>
+
+<a name="synthetic-engineering-changes-and-agent-evaluation"></a>
+<details>
+<summary><strong>Synthetic engineering changes and agent evaluation</strong></summary>
 
 <img src="docs/images/synthetic-dataset-workflow.svg" alt="Proposed workflow from synthetic dataset generation through Busbar Fit MCP agent evaluation and human engineering review" width="100%">
 
@@ -344,7 +370,11 @@ per case as JSONL, with a pass count and per-field counts printed in Terminal. A
 runtime error returns a nonzero exit status. Use a small limit before running the full corpus because
 each scenario invokes Codex separately.
 
-## Upcoming features - Future Roadmap/Releases
+</details>
+
+<a name="upcoming-features---future-roadmapreleases"></a>
+<details>
+<summary><strong>Upcoming features - Future Roadmap/Releases</strong></summary>
 
 The roadmap proposes a multimodal agent that can review customer emails, CAD drawings, and part photos together. It would use Busbar Fit MCP to bring engineering and supply chain evidence into one review, with agent evaluation and human engineering approval before a business decision.
 
@@ -358,13 +388,23 @@ The proposed setup uses local AI models for development and cloud AI/GPU for pro
 
 <img src="docs/images/development-production-roadmap.svg" alt="Bus Bar Fit project roadmap with local AI models for development and cloud AI/GPU for production workloads" width="100%">
 
-## License
+</details>
+
+<a name="license"></a>
+<details>
+<summary><strong>License</strong></summary>
 
 The original Busbar Fit MCP source code is licensed under the [Apache License, Version 2.0](LICENSE). Third-party dependencies, images, drawings, and other materials remain subject to their respective licenses or terms.
 
-## Contributing
+</details>
+
+<a name="contributing"></a>
+<details>
+<summary><strong>Contributing</strong></summary>
 
 Pull requests are welcome to help turn this project into a **multimodal agent**.
 One starting point is to let the agent read an annotated engineering drawing
 or screenshot, identify the proposed change, and ask an engineer to confirm
 the extracted details before running the fit check.
+
+</details>
