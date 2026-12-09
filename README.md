@@ -13,6 +13,8 @@ Busbar Fit MCP shows how an AI assistant can bring the fit result and shipment r
 
 [See the AI agent demo](#run-the-ai-agent) · [Explore the visual demo](#run-the-local-website)
 
+For the stateful agent workflow, see the [shipment review workspace](docs/shipment-review.md).
+
 ## How it works
 
 The AI agent identifies the affected part and rack revisions and calls the fit-check tool through MCP. The tool calculates clearance using fixed engineering rules. The workflow then shows how the result informs a supply chain review.

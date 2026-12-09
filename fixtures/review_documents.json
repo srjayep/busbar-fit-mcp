@@ -1,0 +1,7 @@
+[
+  {"id":"CR-4172","revision":"C","section":"released change","scope":"CR-4172","text":"The released CR-4172 drawing raises the connector bracket 5 mm for rack Rev C. It applies to busbar BB-218 Rev D."},
+  {"id":"SUPPLIER-NOTE-4172","revision":"1","section":"unverified supplier note","scope":"CR-4172","text":"The supplier note says the CR-4172 connector bracket moves 4 mm. Verify this against the released drawing before using the note."},
+  {"id":"CR-4173","revision":"C","section":"released change","scope":"CR-4173","text":"The released CR-4173 drawing raises the connector bracket 1 mm for rack Rev C. It applies to busbar BB-218 Rev D."},
+  {"id":"FIT-POLICY","revision":"1","section":"approval","scope":"all","text":"Engineering and Quality must review the applicable revision and approve a compatible configuration. Interference or clearance below the minimum requires a hold."},
+  {"id":"SUPPLY-POLICY","revision":"1","section":"build coverage","scope":"all","text":"Count only confirmed eligible stock and inbound units of the applicable revision. Count inbound units only if their confirmed arrival is on or before the required material date."}
+]
