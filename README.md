@@ -99,13 +99,13 @@ The arrows point to the connector contacts and exposed copper busbar blades. As 
 
 ### Rack hardware and fit slider
 
-![Animated GPU rack showing the fixed busbar, the connector bracket moving up 5 mm, and the Windchill and Creo workflow](docs/images/rack-cooling-busbar-fit.gif)
+![Animated GPU rack showing the fixed busbar, the connector bracket moving up 5 mm, and the DesignVault and CADeo workflow](docs/images/rack-cooling-busbar-fit.gif)
 
 In this illustrative cooling change, the **connector bracket moves up 5 mm** while the **copper busbar stays fixed**. The cross-section shows **4 mm of clearance** before the move, contact at 4 mm of lift, and **1 mm of interference** after the full move. The whole-rack view exaggerates the motion for visibility.
 
-1. **Windchill PLM** identifies the drawing, assembly, and part revisions to check.
-2. **The AI agent and Creo** would run the fit check on those revisions in an integrated workflow. The local demo calculates the result using its own geometry.
-3. **Engineering and Quality** can review the result linked to the Windchill change record before deciding whether to release the revised design.
+1. **DesignVault PLM** identifies the drawing, assembly, and part revisions to check.
+2. **The AI agent and CADeo** would run the fit check on those revisions in an integrated workflow. The local demo calculates the result using its own geometry.
+3. **Engineering and Quality** can review the result linked to the DesignVault change record before deciding whether to release the revised design.
 
 On the local demo website, choose **Explore the rack hardware and fit slider**.
 Use the hardware illustration to identify the connector and busbar, then move
