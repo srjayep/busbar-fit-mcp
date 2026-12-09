@@ -38,6 +38,16 @@ The review gives Engineering, Quality, and Supply Chain one case to work from. I
 | **Case memory through MCP** | An MCP client can retrieve a compact summary of the saved case, with recent actions and cited excerpts. |
 | **Audit trail and approval controls** | Reviewers can see tool outcomes and the recorded decision. A failed fit blocks approval. Automated tests cover failure recovery, conflicting evidence, and approval controls. |
 
+### What the large model, small model, and RAG do
+
+| Component | Main job | Busbar example |
+| --- | --- | --- |
+| **Large language model** | Chooses the next eligible tool. | It can run the fit check, then check whether eligible stock and inbound parts cover Friday’s build. |
+| **Small language model** | Extracts specific details from notes for a person to confirm. | From “We need 30 busbars for Friday’s build,” it proposes **30 units** as demand. The planner confirms the quantity before it becomes a case input. |
+| **RAG (retrieval-augmented generation)** | Finds relevant documents and gives the agent cited excerpts. | It surfaces the released drawing showing a **5 mm** move and the supplier note saying **4 mm**, so Engineering can verify which source applies. |
+
+The fit calculator uses the released demo dimensions to calculate **1 mm of interference**. Engineering and Quality use the result to review the configuration and record an approval or hold.
+
 ### Walkthrough from busbar fit to shipment review
 
 1. **Busbar fit.** Open change `CR-4172` for busbar `BB-218`. The drawing shows a **5 mm** bracket move, while an unverified supplier note says **4 mm**. The agent shows both citations. The fit tool uses the released demo geometry and calculates **4 mm of clearance before the change and 1 mm of interference after it**. That interference blocks approval of the current configuration.
