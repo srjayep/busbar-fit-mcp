@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busbar shipment review</title>
+<style>
+body {font: 1rem system-ui,sans-serif; background:#f1f5f9;color:#14243b;margin:0}
+main {max-width:58rem;margin:2rem auto;padding:0 1rem}
+form,section {background:white;border:1px solid #cbd5e1;border-radius:.7rem;padding:1.1rem;margin:1rem 0}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+label {display:block} input,textarea {box-sizing:border-box;width:100%;padding:.45rem;border:1px solid #64748b;border-radius:.3rem}
+button {background:#06486a;color:white;border:0;padding:.6rem .8rem;border-radius:.3rem;margin:.35rem .2rem .1rem 0}
+button:disabled {opacity:.5} pre {white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<main>
+<h1>Busbar shipment review</h1>
+<p>Review the engineering change, confirm eligible supply, and record a decision for the synthetic build.</p>
+<form id="review">
+<div class="grid">
+<label>Case ID to reopen<input id="case-id"></label>
+<label>Change request<input name="change_id" placeholder="CR-4172"></label>
+<label>Busbar part<input name="part_number" placeholder="BB-218"></label>
+<label>Required material date<input name="required_date" type="date"></label>
+<label>Build demand<input name="demand" type="number" min="1"></label>
+<label>Confirmed eligible stock<input name="eligible_stock" type="number" min="0"></label>
+<label>Confirmed eligible inbound<input name="confirmed_inbound" type="number" min="0"></label>
+<label>Confirmed arrival date<input name="arrival_date" type="date"></label>
+</div>
+<p><label>Notes for evidence extraction<textarea id="note" maxlength="2000" rows="3"></textarea></label></p>
+<button type="submit">Save and run review</button>
+<button type="button" id="load">Reopen case</button>
+<button type="button" id="new">Start new case</button>
+</form>
+<section>
+<h2>Review result</h2>
+<p id="status" role="status">Create or reopen a case.</p>
+<div id="actions" hidden>
+<button data-action="confirm">Confirm proposed evidence</button>
+<button data-action="dismiss">Dismiss proposed evidence</button>
+<button data-action="retry">Retry failed tools</button>
+<button data-action="approve">Approve engineering fit</button>
+<button data-action="hold">Record engineering hold</button>
+</div>
+<pre id="result"></pre>
+<details><summary>Audit trail</summary><pre id="audit"></pre></details>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const fields = [...byId('review').querySelectorAll('input[name]')];
+const names = ['needs_information','tool_error','awaiting_review','reviewed'];
+const descriptions = ['More information needed','A tool failed','Ready for engineering review','Engineering review recorded'];
+let current = null;
+let busy = false;
+function show(data) {
+  current = data;
+  byId('case-id').value = data.id;
+  byId('note').value = '';
+  for (const field of fields) field.value = data.inputs[field.name] ?? '';
+  byId('status').textContent = descriptions[names.indexOf(data.status)] ?? data.status;
+  byId('result').textContent = JSON.stringify({
+    recommendation: data.recommendation, missing_information: data.missing,
+    unconfirmed_proposals: data.proposals, evidence: data.results, tool_errors: data.errors
+  }, null, 2);
+  byId('audit').textContent = JSON.stringify(data.audit, null, 2);
+  byId('actions').hidden = false;
+  for (const button of document.querySelectorAll('[data-action]')) {
+    const action = button.dataset.action;
+    button.disabled = ['confirm','dismiss'].includes(action) ? !Object.keys(data.proposals).length :
+      action === 'retry' ? data.status !== 'tool_error' :
+      data.status !== 'awaiting_review' ||
+      (action === 'approve' && data.results.fit?.after?.status !== 'fits_section');
+  }
+}
+async function request(path, body) {
+  if (busy) return;
+  busy = true;
+  try {
+    const response = await fetch(path, body ? {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
+    } : undefined);
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Check the entered values.');
+    show(data);
+  } catch (error) {
+    byId('status').textContent = error.message;
+  } finally {
+    busy = false;
+  }
+}
+byId('review').onsubmit = event => {
+  event.preventDefault();
+  const inputs = {};
+  const revisedScope = fields.slice(0,2).some(field =>
+    (field.value || null) !== (current?.inputs[field.name] ?? null));
+  for (const field of fields) {
+    const value = field.value ? (field.type === 'number' ? Number(field.value) : field.value) : null;
+    if (value !== (current?.inputs[field.name] ?? null)) inputs[field.name] = value;
+  }
+  if (current && revisedScope && !confirm('Changing the part or change request will clear previous supply evidence. Continue?')) return;
+  request(current ? '/cases/' + current.id : '/cases', {inputs, note:byId('note').value, version:current?.version});
+};
+byId('load').onclick = () => request('/cases/' + encodeURIComponent(byId('case-id').value.trim()));
+byId('new').onclick = () => location.reload();
+for (const button of document.querySelectorAll('[data-action]')) {
+  button.onclick = () => request('/cases/' + current.id, {action:button.dataset.action,version:current.version});
+}
+</script>
+</html>
