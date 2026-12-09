@@ -13,7 +13,7 @@ Busbar Fit MCP shows how an AI assistant can bring the fit result and shipment r
 
 [See the AI agent demo](#run-the-ai-agent) · [Explore the visual demo](#run-the-local-website)
 
-[See the shipment review benefits and example](#agentic-shipment-review) · [Set up the review workspace](docs/shipment-review.md) · [Read the changelog](CHANGELOG.md)
+[See the agent architecture and walkthrough](#agentic-shipment-review) · [Set up the review workspace](docs/shipment-review.md) · [Read the changelog](CHANGELOG.md)
 
 ## How it works
 
@@ -21,7 +21,9 @@ The AI agent identifies the affected part and rack revisions and calls the fit-c
 
 <a name="agentic-shipment-review"></a>
 <details>
-<summary><strong>Agentic shipment review benefits and complete example</strong></summary>
+<summary><strong>Agent architecture</strong></summary>
+
+![Busbar Fit MCP architecture showing case intake, agent controls, cited evidence, storage, and model inference](docs/images/busbar-fit-mcp-architecture.png)
 
 The review gives Engineering, Quality, and Supply Chain one case to work from. It brings the fit result, cited evidence, material availability, and engineering decision together before a shipment decision.
 
@@ -36,16 +38,13 @@ The review gives Engineering, Quality, and Supply Chain one case to work from. I
 | **Case memory through MCP** | An MCP client can retrieve a compact summary of the saved case, with recent actions and cited excerpts. |
 | **Audit trail and approval controls** | Reviewers can see tool outcomes and the recorded decision. A failed fit blocks approval. Automated tests cover failure recovery, conflicting evidence, and approval controls. |
 
-### Example from intake to shipment review
+### Walkthrough from busbar fit to shipment review
 
-1. **Open the case.** The planner enters change `CR-4172` and busbar `BB-218` for Friday’s build. With the small model configured, a note saying “We need 30 units” can propose a demand of 30. The planner confirms it and enters the required date and supply evidence. The case pauses if required information is missing.
-2. **Check the evidence.** Search returns the released drawing showing a **5 mm** bracket move and an unverified supplier note saying **4 mm**, with both citations. Engineering uses the released drawing to review the discrepancy.
-3. **Run the fit and supply checks.** The existing fit tool shows **4 mm of clearance before** and **1 mm of interference after** the change. The supply check can show **30 units** available by Friday from **20 eligible units in stock** and **10 confirmed inbound** arriving by the required date. The interference still blocks approval.
-4. **Record the hold.** Engineering records a hold for `CR-4172`. If a tool fails during review, the case reports the failure and supports a retry that preserves the completed checks.
-5. **Review a revised option.** The team tests `CR-4173`, a demo option with a **1 mm** bracket move. The scope change clears the earlier evidence and decision. The fit check now shows **3 mm of clearance**, and Supply Chain re-enters eligible stock and inbound quantities for the revised configuration.
-6. **Make the shipment decision.** Engineering approves the compatible fit. With 30 eligible units confirmed by the required date, the workspace marks the case **eligible for shipment review**. The team uses the recorded decision and evidence to decide whether to release the order.
+1. **Busbar fit.** Open change `CR-4172` for busbar `BB-218`. The drawing shows a **5 mm** bracket move, while an unverified supplier note says **4 mm**. The agent shows both citations. The fit tool uses the released demo geometry and calculates **4 mm of clearance before the change and 1 mm of interference after it**. That interference blocks approval of the current configuration.
+2. **Quality and engineering review.** Review the drawing and fit result, then record a hold. To test an alternate configuration, switch to `CR-4173`. Its **1 mm** bracket move leaves **3 mm of clearance**. The workspace clears the old fit, supply evidence, and decision when the scope changes, so the reviewer can assess and approve the revised fit on its own evidence.
+3. **Supply Chain and shipment review.** Reconfirm stock and inbound quantities for the revised configuration. For Friday's build, **20 eligible units in stock + 10 confirmed inbound arriving by the required date = 30 units**, covering demand of **30**. Missing supply evidence pauses the case. With a passing fit, recorded engineering approval, and enough eligible material, the workspace marks the case **eligible for shipment review**. The team makes the release decision.
 
-The example uses synthetic documents and manually confirmed supply inputs. The local workspace can run offline, with model-based planning, extraction, and neural embeddings available through configuration.
+This is the decision sequence. The agent can gather supply and fit evidence in either order, with fit and human approval gating the recommendation.
 
 [Run the complete example](docs/shipment-review.md)
 
