@@ -13,11 +13,43 @@ Busbar Fit MCP shows how an AI assistant can bring the fit result and shipment r
 
 [See the AI agent demo](#run-the-ai-agent) · [Explore the visual demo](#run-the-local-website)
 
-For the stateful agent workflow, see the [shipment review workspace](docs/shipment-review.md).
+[See the shipment review benefits and example](#agentic-shipment-review) · [Set up the review workspace](docs/shipment-review.md) · [Read the changelog](CHANGELOG.md)
 
 ## How it works
 
 The AI agent identifies the affected part and rack revisions and calls the fit-check tool through MCP. The tool calculates clearance using fixed engineering rules. The workflow then shows how the result informs a supply chain review.
+
+<a name="agentic-shipment-review"></a>
+<details>
+<summary><strong>Agentic shipment review benefits and complete example</strong></summary>
+
+The review gives Engineering, Quality, and Supply Chain one case to work from. It brings the fit result, cited evidence, material availability, and engineering decision together before a shipment decision.
+
+### What each feature changes for the team
+
+| Feature | Business benefit |
+| --- | --- |
+| **Two model roles** | A configured larger model selects the next eligible tool. A smaller model turns notes into proposed fields, such as build demand, for a person to confirm before they become case inputs. |
+| **Saved workflow and checkpoints** | Teams can pause for missing information or engineering review and return to the same case later. |
+| **Retries and scope changes** | A failed tool can be retried while completed work is kept. A change to the part or change request clears evidence tied to the old scope. |
+| **Cited document search** | Reviewers can compare conflicting statements and see the document and revision behind each one. The fit calculation uses the released demo geometry. |
+| **Case memory through MCP** | An MCP client can retrieve a compact summary of the saved case, with recent actions and cited excerpts. |
+| **Audit trail and approval controls** | Reviewers can see tool outcomes and the recorded decision. A failed fit blocks approval. Automated tests cover failure recovery, conflicting evidence, and approval controls. |
+
+### Example from intake to shipment review
+
+1. **Open the case.** The planner enters change `CR-4172` and busbar `BB-218` for Friday’s build. With the small model configured, a note saying “We need 30 units” can propose a demand of 30. The planner confirms it and enters the required date and supply evidence. The case pauses if required information is missing.
+2. **Check the evidence.** Search returns the released drawing showing a **5 mm** bracket move and an unverified supplier note saying **4 mm**, with both citations. Engineering uses the released drawing to review the discrepancy.
+3. **Run the fit and supply checks.** The existing fit tool shows **4 mm of clearance before** and **1 mm of interference after** the change. The supply check can show **30 units** available by Friday from **20 eligible units in stock** and **10 confirmed inbound** arriving by the required date. The interference still blocks approval.
+4. **Record the hold.** Engineering records a hold for `CR-4172`. If a tool fails during review, the case reports the failure and supports a retry that preserves the completed checks.
+5. **Review a revised option.** The team tests `CR-4173`, a demo option with a **1 mm** bracket move. The scope change clears the earlier evidence and decision. The fit check now shows **3 mm of clearance**, and Supply Chain re-enters eligible stock and inbound quantities for the revised configuration.
+6. **Make the shipment decision.** Engineering approves the compatible fit. With 30 eligible units confirmed by the required date, the workspace marks the case **eligible for shipment review**. The team uses the recorded decision and evidence to decide whether to release the order.
+
+The example uses synthetic documents and manually confirmed supply inputs. The local workspace can run offline, with model-based planning, extraction, and neural embeddings available through configuration.
+
+[Run the complete example](docs/shipment-review.md)
+
+</details>
 
 <a name="engineering-to-supply-chain-workflow"></a>
 <details>
